@@ -266,6 +266,18 @@ Required repository secrets:
 
 `public/.htaccess` sends `http://` and `www.` to `https://pixelgesellen.de` in one 301, removes trailing slashes, serves `/produkte`, `/produkte/weingut`, `/impressum` and `/datenschutz` from their prerendered `.html` files. The page rule comes before the folder rule, because `/produkte` is a page and also the folder of `produkte/weingut.html`; `/produkte/` redirects to `/produkte` for the same reason, and `DirectorySlash Off` stops Apache from adding a slash to `/produkte` on its own, which would otherwise end in an endless redirect and answers every other unknown path with status 404 and `404.html`. It sets HSTS and caches the hashed files in `/assets/` for a year. The rules were tested against Apache 2.4; `yarn preview` does not read them and serves `index.html` for unknown paths. `/api/contact.php` is a file and is executed by PHP. `contact-config.php` lies above the target folder and is not touched by rsync.
 
+### Changelog
+
+Die Version steht in `package.json`. Major = erste Stelle, Minor = zweite, Fix = dritte.
+
+**0.2.0** (2026-11-13)
+- Teamfotos: Ausschnitt 5:4, Bildposition pro Person über `photoPosition` in `src/content/about.ts`, damit das Gesicht mittig im Rahmen sitzt.
+- Neue Startseite: Hero-Pixel werden zum echten Demo-Screenshot, „Kennst du das?“ als Mängelliste an einer alten Website, große Teamfotos, Faktenzeile mit großen Zahlen, Demo-Karten scrollen durch die ganze Seite, nummerierte Abschnitte in IBM Plex Mono, größere Hero-Überschrift, ruhigere Bewegung.
+- Produkte: Vorschaubild und gelber Button „Details“ führen zur Produktseite, „Demo starten“ ist weiß.
+
+**0.1.0**
+- Erste Version mit Startseite, Produktseite, Wein&Gut-Detailseite und Rechtstexten.
+
 ### User Stories
 
 <ul>

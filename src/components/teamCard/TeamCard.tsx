@@ -8,6 +8,7 @@ const TeamCard = ({
   role,
   email,
   photo,
+  photoPosition = "center 30%",
   paragraphs,
   highlights,
 }: TeamMember) => {
@@ -24,7 +25,7 @@ const TeamCard = ({
     >
       <Box
         sx={{
-          aspectRatio: "4 / 3",
+          aspectRatio: "5 / 4",
           overflow: "hidden",
           bgcolor: colors.ink,
           color: colors.inkMuted,
@@ -44,7 +45,7 @@ const TeamCard = ({
               width: "100%",
               height: "100%",
               objectFit: "cover",
-              objectPosition: "center 30%",
+              objectPosition: photoPosition,
               transition: `transform ${motion.duration.slow}ms ${motion.ease.out}`,
             }}
           />
