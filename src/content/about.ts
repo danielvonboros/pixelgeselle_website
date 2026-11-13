@@ -28,7 +28,7 @@ export const team: TeamMember[] = [
     role: "Architekt M.Sc. und Full-Stack-Entwickler",
     email: "daniel@pixelgesellen.de",
     photo: danielPhoto,
-    photoPosition: "center 20%",
+    photoPosition: "center 70%",
     paragraphs: [
       "Daniel hat jahrelang Gebäude geplant und Baustellen in Berlin und Brandenburg betreut. Er kennt deinen Arbeitsalltag: früh raus, viel unterwegs, Angebote am Abend. In seiner Zeit auf der Baustelle hat er gelernt, worauf es auf dem Bau ankommt: Struktur und effiziente Umsetzung.",
       "Seit 2021 entwickelt er Websites und Weboberflächen, zuletzt mehrere Jahre in einem Softwareunternehmen. Bei den Pixelgesellen gestaltet und baut er deine Seite nach deinen Wünschen.",
