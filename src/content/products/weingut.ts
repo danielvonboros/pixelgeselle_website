@@ -1,6 +1,6 @@
-import weingutPreview from "../assets/images/products/weingut.jpg";
+import weingutPreview from "../../assets/images/products/weingut.jpg";
 import type { ProductDetail } from "./productDetail";
-import { SECTION_IDS } from "./site";
+import { SECTION_IDS } from "../site";
 import { weingutPricing, weingutServices } from "./weingutPricing";
 
 export const weingutPath = "/produkte/weingut";

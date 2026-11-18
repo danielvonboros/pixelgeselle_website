@@ -39,8 +39,8 @@ export const pulse = keyframes`
   100% { box-shadow: 0 0 0 0 ${effects.pulseFade}; }
 `;
 
-// Moves a tall screenshot from its top to its bottom inside a frame. Combines `top` and a
-// translate of the own height, so it works without knowing the height of frame or image.
+// Bewegt einen hohen Screenshot im Rahmen von oben nach unten. Kombiniert `top` mit einer
+// Verschiebung um die eigene Höhe, so geht es ohne die Höhe von Rahmen oder Bild zu kennen.
 export const scrollPage = keyframes`
   0%, 12% { top: 0; transform: none; }
   88%, 100% { top: 100%; transform: translate3d(0, -100%, 0); }

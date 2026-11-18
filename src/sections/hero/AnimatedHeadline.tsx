@@ -1,13 +1,13 @@
 import { Box, Typography } from "@mui/material";
 import type { ElementType } from "react";
-import VisuallyHidden from "../visuallyHidden/VisuallyHidden";
+import VisuallyHidden from "../../components/visuallyHidden/VisuallyHidden";
 import { drop, rise } from "../../theme/keyframes";
 import { colors, heroHeadline, motion } from "../../theme/tokens";
 
 interface AnimatedHeadlineProps {
   lines: string[];
   delay?: number;
-  // "span" when the headline is part of a larger heading
+  // "span", wenn die Überschrift Teil einer größeren Überschrift ist
   component?: ElementType;
 }
 
@@ -44,7 +44,7 @@ const AnimatedHeadline = ({ lines, delay = 120, component = "h1" }: AnimatedHead
                 </>
               )}
             </Box>
-            {/* Collapses at the line end, but keeps the lines apart in the text crawlers read */}
+            {/* Fällt am Zeilenende weg, trennt aber die Zeilen im Text, den Suchmaschinen lesen */}
             {index < lastLine && " "}
           </Box>
         );

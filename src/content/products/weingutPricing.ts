@@ -1,5 +1,5 @@
 import type { ProductDetail } from "./productDetail";
-import { SECTION_IDS } from "./site";
+import { SECTION_IDS } from "../site";
 
 const contactHref = `/#${SECTION_IDS.booking}`;
 const contactLabel = "Gespräch vereinbaren";

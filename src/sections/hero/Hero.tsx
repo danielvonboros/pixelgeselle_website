@@ -1,5 +1,5 @@
 import { Box, Button, Container, Link, Stack, Typography } from "@mui/material";
-import AnimatedHeadline from "../../components/animatedHeadline/AnimatedHeadline";
+import AnimatedHeadline from "./AnimatedHeadline";
 import Eyebrow from "../../components/eyebrow/Eyebrow";
 import Icon from "../../components/icon/Icon";
 import Magnetic from "../../components/magnetic/Magnetic";
@@ -48,7 +48,7 @@ const Hero = () => {
         }}
       >
         <Stack spacing={3}>
-          {/* One h1 for eyebrow and slogan, so the search term in the eyebrow is part of the main heading */}
+          {/* Ein h1 für Label und Slogan, damit der Suchbegriff im Label Teil der Hauptüberschrift ist */}
           <Box component="h1" sx={{ m: 0, font: "inherit", display: "flex", flexDirection: "column", gap: 3 }}>
             <Eyebrow sx={enter(0)}>{hero.eyebrow}</Eyebrow>{" "}
             <AnimatedHeadline lines={hero.headline} component="span" />

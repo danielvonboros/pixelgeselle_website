@@ -1,5 +1,5 @@
 import { Box, Button, Container, Stack, Typography } from "@mui/material";
-import type { ProductBandContent, ProductLink } from "../../content/productDetail";
+import type { ProductBandContent, ProductLink } from "../../content/products/productDetail";
 import Eyebrow from "../eyebrow/Eyebrow";
 import Icon from "../icon/Icon";
 import Reveal from "../reveal/Reveal";

@@ -13,7 +13,7 @@ export interface ProjectCardProps {
   text: string;
   tone: string;
   image?: string;
-  // Screenshot of the whole page, scrolled through on hover
+  // Screenshot der ganzen Seite, wird beim Hovern durchgescrollt
   pageImage?: string;
   href?: string;
   linkLabel?: string;

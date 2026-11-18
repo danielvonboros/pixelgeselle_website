@@ -1,7 +1,7 @@
 import weingutPreview from "../assets/images/products/weingut.jpg";
 import type { ProjectCardProps } from "../components/projectCard/ProjectCard";
-import type { ProductBandContent } from "./productDetail";
-import { weingutDemoUrl, weingutPath } from "./weingut";
+import type { ProductBandContent } from "./products/productDetail";
+import { weingutDemoUrl, weingutPath } from "./products/weingut";
 import { colors } from "../theme/tokens";
 
 export const productsPage = {

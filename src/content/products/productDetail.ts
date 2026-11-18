@@ -1,5 +1,5 @@
-import type { IconName } from "../assets/icons";
-import type { PricingCardProps } from "../components/pricingCard/PricingCard";
+import type { IconName } from "../../assets/icons";
+import type { PricingCardProps } from "../../components/pricingCard/PricingCard";
 
 export interface ProductLink {
   href: string;

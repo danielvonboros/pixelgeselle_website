@@ -2,20 +2,20 @@ import { Box, Stack } from "@mui/material";
 import type { ProblemSpot } from "../../content/problems";
 import { oldSite } from "../../content/problems";
 import { colors, effects, oldSiteStyle } from "../../theme/tokens";
-import DefectMarker from "../defectMarker/DefectMarker";
+import DefectMarker from "./DefectMarker";
 import OldSitePage from "./OldSitePage";
 
 interface OldSiteSketchProps {
-  // Spots in the order of the defect list. The position gives the marker number.
+  // Stellen in der Reihenfolge der Mängelliste. Die Position ergibt die Nummer.
   spots: ProblemSpot[];
   active: number;
-  // Markers pop in once this is true.
+  // Die Marker erscheinen, sobald das true ist.
   shown: boolean;
 }
 
 const scale = oldSiteStyle.screenWidth / oldSiteStyle.pageWidth;
 
-// A phone that shows an old desktop website, shrunk until nothing is readable, with numbered markers on its defects.
+// Ein Handy mit einer alten Desktop-Website, so klein, dass nichts lesbar ist, mit nummerierten Markern an den Mängeln.
 const OldSiteSketch = ({ spots, active, shown }: OldSiteSketchProps) => {
   const marker = (spot: ProblemSpot) => {
     const index = spots.indexOf(spot);

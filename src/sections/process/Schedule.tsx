@@ -1,8 +1,8 @@
 import { Box, Stack, Typography, useMediaQuery, useTheme } from "@mui/material";
 import { useEffect, useRef, useState } from "react";
-import CardGrid from "../cardGrid/CardGrid";
-import RollingNumber from "../rollingNumber/RollingNumber";
-import StepCard from "../stepCard/StepCard";
+import CardGrid from "../../components/cardGrid/CardGrid";
+import RollingNumber from "../../components/rollingNumber/RollingNumber";
+import StepCard from "./StepCard";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import type { ProcessStep } from "../../content/process";
 import { colors, fonts, layout, motion } from "../../theme/tokens";
@@ -20,7 +20,7 @@ const PIN_TOP = layout.headerHeight.md + 40;
 
 const Schedule = ({ steps, title, dayLabel, totalDays, doneLabel }: ScheduleProps) => {
   const theme = useTheme();
-  // No noSsr: the first render has to match the prerendered HTML, the real value follows after hydration.
+  // Kein noSsr: Der erste Render muss zum vorgerenderten HTML passen, der echte Wert kommt nach der Hydration.
   const desktop = useMediaQuery(theme.breakpoints.up("md"));
   const reduced = useReducedMotion();
   const pinned = desktop && !reduced;

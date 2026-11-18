@@ -43,7 +43,7 @@ const Footer = () => {
             ))}
           </Stack>
         </Box>
-        {/* The year is baked in at build time; a client in a later year may differ. */}
+        {/* Das Jahr wird beim Build eingesetzt, im Browser eines späteren Jahres kann es abweichen. */}
         <Typography variant="caption" component="p" suppressHydrationWarning sx={{ mt: 6, color: colors.line }}>
           © {year} {site.name} · {footer.owner}
         </Typography>

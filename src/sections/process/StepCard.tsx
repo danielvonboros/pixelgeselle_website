@@ -1,5 +1,5 @@
 import { Box, Stack, Typography } from "@mui/material";
-import Icon from "../icon/Icon";
+import Icon from "../../components/icon/Icon";
 import type { IconName } from "../../assets/icons";
 import { colors, fonts } from "../../theme/tokens";
 

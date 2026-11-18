@@ -5,12 +5,12 @@ import { colors, fonts, motion } from "../../theme/tokens";
 interface DefectMarkerProps {
   number: number;
   active?: boolean;
-  // Delay of the pop-in animation in ms. Leave out to show the marker without animation.
+  // Verzögerung des Aufploppens in ms. Ohne Wert erscheint der Marker ohne Animation.
   appearDelay?: number;
   sx?: SxProps<Theme>;
 }
 
-// Square, numbered marker as used in a building inspection report. Shown on the old website and in the list.
+// Quadratischer, nummerierter Marker wie in einem Mängelprotokoll. Steht auf der alten Website und in der Liste.
 const DefectMarker = ({ number, active = false, appearDelay, sx }: DefectMarkerProps) => {
   return (
     <Box

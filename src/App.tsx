@@ -1,7 +1,7 @@
 import Footer from "./components/footer/Footer";
 import Header from "./components/header/Header";
 import SkipLink from "./components/skipLink/SkipLink";
-import { resolvePage, type ResolvedPage } from "./content/routes";
+import { resolvePage, type ResolvedPage } from "./lib/routes";
 import Home from "./pages/Home";
 import Legal from "./pages/Legal";
 import NotFound from "./pages/NotFound";

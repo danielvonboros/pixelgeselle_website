@@ -1,7 +1,7 @@
 import { Box } from "@mui/material";
 import { useState } from "react";
-import DefectList from "../../components/defectList/DefectList";
-import OldSiteSketch from "../../components/oldSiteSketch/OldSiteSketch";
+import DefectList from "./DefectList";
+import OldSiteSketch from "./OldSiteSketch";
 import Reveal from "../../components/reveal/Reveal";
 import Section from "../../components/section/Section";
 import { defectList, problems, problemsIntro } from "../../content/problems";

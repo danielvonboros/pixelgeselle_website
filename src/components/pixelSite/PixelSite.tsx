@@ -13,7 +13,7 @@ export interface PixelSiteEntry {
   name: string;
   trade: string;
   address: string;
-  // Screenshot of the finished demo. The pixels turn into it once the site is "online".
+  // Screenshot der fertigen Demo. Die Pixel werden dazu, sobald die Seite "online" ist.
   image: string;
 }
 
@@ -88,7 +88,7 @@ const PixelSite = ({ sites, days, dayLabel, onlineLabel, dimensionLabel }: Pixel
     };
   }, [siteKey, days, reduced]);
 
-  // Load the screenshots once, so they are ready when the first site goes online.
+  // Screenshots einmal vorladen, damit sie bereit sind, wenn die erste Seite online geht.
   const imageKey = sites.map((site) => site.image).join("|");
   const images = useMemo(
     () =>

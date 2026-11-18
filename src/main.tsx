@@ -9,7 +9,7 @@ import { createEmotionCache } from "./theme/emotionCache.ts";
 const container = document.getElementById("root")!;
 const root = <Root cache={createEmotionCache()} path={window.location.pathname} />;
 
-// The production build ships prerendered markup (scripts/prerender.js), the dev server an empty root.
+// Der Produktions-Build liefert vorgerendertes HTML (scripts/prerender.js), der Dev-Server einen leeren Root.
 if (container.hasChildNodes()) {
   hydrateRoot(container, root);
 } else {

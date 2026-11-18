@@ -4,7 +4,7 @@ import { fonts } from "../../theme/tokens";
 
 interface EyebrowProps {
   children: ReactNode;
-  // Section number like "02". Without it a small pixel stands in front of the label.
+  // Abschnittsnummer wie "02". Ohne sie steht ein kleiner Pixel vor dem Label.
   index?: string;
   indexColor?: string;
   color?: string;
@@ -12,7 +12,7 @@ interface EyebrowProps {
   sx?: SxProps<Theme>;
 }
 
-// Small label above a heading, set in the monospace font like a label on a technical drawing.
+// Kleines Label über einer Überschrift, in Monospace gesetzt wie eine Beschriftung auf einem Bauplan.
 const Eyebrow = ({ children, index, indexColor = "text.primary", color = "text.secondary", pixel = "brand.main", sx }: EyebrowProps) => {
   return (
     <Typography

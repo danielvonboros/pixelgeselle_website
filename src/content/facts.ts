@@ -1,7 +1,7 @@
 import { pricing, startingPrice } from "./packages";
 
 export interface Fact {
-  // Shown large. Digits roll in like a counter.
+  // Wird groß gezeigt. Die Ziffern rollen ein wie bei einem Zählwerk.
   value: string;
   unit?: string;
   label: string;

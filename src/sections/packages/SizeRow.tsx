@@ -1,8 +1,8 @@
 import { Box, Button, Link, Paper, Stack, Typography } from "@mui/material";
-import Icon from "../icon/Icon";
-import PagePixels from "../pagePixels/PagePixels";
-import RollingNumber from "../rollingNumber/RollingNumber";
-import VisuallyHidden from "../visuallyHidden/VisuallyHidden";
+import Icon from "../../components/icon/Icon";
+import PagePixels from "./PagePixels";
+import RollingNumber from "../../components/rollingNumber/RollingNumber";
+import VisuallyHidden from "../../components/visuallyHidden/VisuallyHidden";
 import { useInView } from "../../hooks/useInView";
 import { sizeColumns } from "./sizeColumns";
 import { sizeTable, type PackageOffer } from "../../content/packages";

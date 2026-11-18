@@ -1,35 +1,17 @@
-import { Box, Button, ButtonBase, Link, Stack, Typography } from "@mui/material";
+import { Box, ButtonBase, Link, Typography } from "@mui/material";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
-import FormField from "../formField/FormField";
-import Icon from "../icon/Icon";
-import PixelCheck from "../pixelCheck/PixelCheck";
+import FormField from "./FormField";
 import type { ContactFormContent } from "../../content/contact";
-import { hop } from "../../theme/keyframes";
-import { colors, fonts, motion, radius } from "../../theme/tokens";
-
-type FieldName = "name" | "company" | "email" | "phone" | "message" | "captcha";
-type Values = Record<FieldName, string>;
-type Errors = Partial<Record<FieldName, string>>;
-type Challenge = { state: "loading" } | { state: "failed" } | { state: "ready"; question: string; token: string };
+import { emptyValues, fieldOrder, type Errors, type FieldName, type Values } from "./contactFields";
+import { fetchChallenge, type Challenge } from "./fetchChallenge";
+import { validateContact } from "./validateContact";
+import { colors, fonts, radius } from "../../theme/tokens";
+import ContactSuccess from "./ContactSuccess";
+import SubmitButton from "./SubmitButton";
 
 interface ContactFormProps {
   content: ContactFormContent;
 }
-
-const emptyValues: Values = { name: "", company: "", email: "", phone: "", message: "", captcha: "" };
-const fieldOrder: FieldName[] = ["name", "company", "email", "phone", "message", "captcha"];
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE_PATTERN = /^[0-9+()/\-. ]{4,40}$/;
-
-const fetchChallenge = async (endpoint: string): Promise<Challenge> => {
-  try {
-    const response = await fetch(`${endpoint}?captcha=1`, { cache: "no-store" });
-    const data = await response.json();
-    return data.success ? { state: "ready", question: data.question, token: data.token } : { state: "failed" };
-  } catch {
-    return { state: "failed" };
-  }
-};
 
 const ContactForm = ({ content }: ContactFormProps) => {
   const [values, setValues] = useState<Values>(emptyValues);
@@ -67,17 +49,6 @@ const ContactForm = ({ content }: ContactFormProps) => {
     setNotice(null);
   };
 
-  const validate = (input: Values): Errors => {
-    const next: Errors = {};
-    if (!input.name.trim()) next.name = content.errors.required;
-    if (!input.email.trim()) next.email = content.errors.required;
-    else if (!EMAIL_PATTERN.test(input.email.trim())) next.email = content.errors.email;
-    if (input.phone.trim() && !PHONE_PATTERN.test(input.phone.trim())) next.phone = content.errors.phone;
-    if (!input.message.trim()) next.message = content.errors.required;
-    if (!input.captcha.trim()) next.captcha = content.errors.required;
-    return next;
-  };
-
   const focusFirst = (found: Errors) => {
     const first = fieldOrder.find((name) => found[name]);
     if (first) fields.current[first]?.focus();
@@ -92,7 +63,7 @@ const ContactForm = ({ content }: ContactFormProps) => {
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (challenge.state !== "ready" || sending) return;
-    const found = validate(values);
+    const found = validateContact(values, content.errors);
     setErrors(found);
     if (Object.keys(found).length > 0) {
       focusFirst(found);
@@ -154,22 +125,7 @@ const ContactForm = ({ content }: ContactFormProps) => {
   };
 
   if (sent) {
-    return (
-      <Stack spacing={3} sx={{ alignItems: "flex-start", py: { xs: 2, md: 4 } }}>
-        <PixelCheck />
-        <Stack spacing={1}>
-          <Typography ref={successRef} tabIndex={-1} variant="h3" component="h3" sx={{ outline: "none" }}>
-            {content.success.title}
-          </Typography>
-          <Typography variant="body1" sx={{ color: "text.secondary" }}>
-            {content.success.text}
-          </Typography>
-        </Stack>
-        <Button variant="outlined" color="inherit" onClick={() => setSent(false)}>
-          {content.success.again}
-        </Button>
-      </Stack>
-    );
+    return <ContactSuccess content={content.success} headingRef={successRef} onAgain={() => setSent(false)} />;
   }
 
   const captchaLabel =
@@ -309,42 +265,7 @@ const ContactForm = ({ content }: ContactFormProps) => {
         )}
       </Box>
       <Box sx={{ gridColumn: "1 / -1" }}>
-        <Button
-          type="submit"
-          variant="contained"
-          size="large"
-          disabled={sending || challenge.state !== "ready"}
-          endIcon={sending ? undefined : <Icon name="arrowRight" size={18} />}
-          sx={{
-            minWidth: 220,
-            bgcolor: colors.ink,
-            color: colors.paper,
-            "&:hover": { bgcolor: colors.inkRaised },
-            "&.Mui-disabled": { bgcolor: colors.inkRaised, color: colors.line },
-          }}
-        >
-          {sending ? (
-            <Box component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 1.25 }}>
-              {content.sending}
-              <Box component="span" aria-hidden sx={{ display: "inline-flex", gap: "4px" }}>
-                {[0, 1, 2].map((index) => (
-                  <Box
-                    key={index}
-                    component="span"
-                    sx={{
-                      width: 6,
-                      height: 6,
-                      bgcolor: colors.yellow,
-                      animation: `${hop} 900ms ${motion.ease.inOut} ${index * 150}ms infinite`,
-                    }}
-                  />
-                ))}
-              </Box>
-            </Box>
-          ) : (
-            content.submit
-          )}
-        </Button>
+        <SubmitButton label={content.submit} sendingLabel={content.sending} sending={sending} disabled={challenge.state !== "ready"} />
       </Box>
     </Box>
   );

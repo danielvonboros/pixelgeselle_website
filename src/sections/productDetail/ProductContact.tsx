@@ -1,7 +1,7 @@
 import { Button } from "@mui/material";
 import Icon from "../../components/icon/Icon";
 import Section from "../../components/section/Section";
-import type { ProductDetail } from "../../content/productDetail";
+import type { ProductDetail } from "../../content/products/productDetail";
 import { colors } from "../../theme/tokens";
 
 interface ProductContactProps {

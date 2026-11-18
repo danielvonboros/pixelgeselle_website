@@ -4,12 +4,12 @@ import phasePage from "../assets/images/examples/phase-page.jpg";
 import raumtonPage from "../assets/images/examples/raumton-page.jpg";
 import type { ProjectCardProps } from "../components/projectCard/ProjectCard";
 import { colors } from "../theme/tokens";
-import { demoImage, demoUrl } from "./demos";
+import { demoImage, demoUrl } from "../lib/demoLinks";
 import { SECTION_IDS } from "./site";
 
 export const examplesIntro = {
   id: SECTION_IDS.examples,
-  // Section number in the eyebrow, counted in page order on the home page.
+  // Abschnittsnummer im Label, gezählt in der Reihenfolge der Startseite.
   index: "04",
   eyebrow: "Beispiele",
   title: "Website-Beispiele für Maler, Elektriker, Dachdecker und Schreiner.",

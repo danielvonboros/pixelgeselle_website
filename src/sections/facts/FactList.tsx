@@ -1,5 +1,5 @@
 import { Box, Typography } from "@mui/material";
-import RollingNumber from "../rollingNumber/RollingNumber";
+import RollingNumber from "../../components/rollingNumber/RollingNumber";
 import type { Fact } from "../../content/facts";
 import { useInView } from "../../hooks/useInView";
 import { colors, fonts, motion } from "../../theme/tokens";
@@ -8,7 +8,7 @@ interface FactListProps {
   items: Fact[];
 }
 
-// Row of large numbers with a short label each. The digits roll in once the row is visible.
+// Reihe großer Zahlen mit kurzem Text. Die Ziffern rollen ein, sobald die Reihe sichtbar ist.
 const FactList = ({ items }: FactListProps) => {
   const [ref, inView] = useInView<HTMLUListElement>();
 

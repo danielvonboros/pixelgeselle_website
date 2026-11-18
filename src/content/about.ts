@@ -4,7 +4,7 @@ import { SECTION_IDS, site } from "./site";
 
 export const aboutIntro = {
   id: SECTION_IDS.about,
-  // Section number in the eyebrow, counted in page order on the home page.
+  // Abschnittsnummer im Label, gezählt in der Reihenfolge der Startseite.
   index: "05",
   eyebrow: "Wer dahintersteckt",
   title: "Zwei Gesellen, kein Callcenter.",

@@ -11,8 +11,8 @@ interface LogoProps {
 
 const wordmark = site.name.toLowerCase();
 
-// The letters come from CSS, not DOM text: with a dotless "ı" in the text, checks for
-// label-in-name (WCAG 2.5.3) would not find "pıxelgesellen" in the link's name "Pixelgesellen".
+// Die Buchstaben kommen aus CSS, nicht aus dem DOM-Text: Mit einem punktlosen "ı" im Text würden Prüfungen
+// auf Label-in-Name (WCAG 2.5.3) "pıxelgesellen" im Linknamen "Pixelgesellen" nicht finden.
 const glyphs = (text: string) => ({ "&::before": { content: `"${text}"` } });
 
 const Logo = ({ size = 24, color = "text.primary", animated = false }: LogoProps) => {

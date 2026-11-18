@@ -5,14 +5,14 @@ import { oldSite } from "../../content/problems";
 import { oldSiteStyle } from "../../theme/tokens";
 
 interface OldSitePageProps {
-  // Renders the marker for a spot. Returns null when the spot has no marker.
+  // Zeichnet den Marker für eine Stelle, null wenn die Stelle keinen hat.
   marker: (spot: ProblemSpot) => ReactNode;
 }
 
 const markerSlot = { position: "absolute", top: -6, right: -6 } as const;
 
-// A made-up desktop website from around 2014, drawn at desktop width.
-// OldSiteSketch shrinks it into the phone, which is exactly the problem it shows.
+// Eine erfundene Desktop-Website von etwa 2014, in Desktop-Breite gezeichnet.
+// OldSiteSketch verkleinert sie ins Handy, genau das ist das Problem, das sie zeigt.
 const OldSitePage = ({ marker }: OldSitePageProps) => {
   return (
     <Box

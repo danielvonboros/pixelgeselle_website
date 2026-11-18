@@ -1,216 +1,222 @@
 # Pixelgesellen
 
-Landing page for Pixelgesellen (owner Daniel von Boros until Boros & Sanwald GbR is founded), fixed-price websites for trades and small service businesses.
+Landingpage der Pixelgesellen (Inhaber Daniel von Boros, bis die Boros & Sanwald GbR gegründet ist): Websites zum Festpreis für Handwerk und kleine Dienstleister.
 
-<p>Client side single page application, no backend except the PHP contact form</p>
+<p>Single-Page-Anwendung im Browser, vorgerendert. Kein Backend außer dem PHP-Kontaktformular.</p>
 
-### Description
+### Beschreibung
 
-Sales page for website packages at a fixed price. The first version targets trades and construction in Berlin and Brandenburg. The structure is prepared for a multisite setup later: one page per industry, sharing every component and token, differing only in content and the accent colour.
+Verkaufsseite für Website-Pakete zum Festpreis. Die erste Version richtet sich an Handwerk und Bau in Berlin und Brandenburg. Die Struktur ist für mehrere Branchen-Seiten vorbereitet: eine Seite pro Branche, alle Komponenten und Tokens gemeinsam, nur Inhalt und Akzentfarbe verschieden.
 
-All visible copy is German. Code, file names and identifiers are English.
+Alle sichtbaren Texte sind deutsch. Code, Datei- und Bezeichnernamen sind englisch, Kommentare und diese README deutsch.
 
-### Conventions
+### Konventionen
 
-- No comments in code files. Explanations live in this README. The only exception is code that is commented out on purpose and must be activated later.
-- Reusable components first. A section composes components; it does not style raw elements itself.
-- Content is never hardcoded in components. Strings live in `src/content`.
-- Every visual value has exactly one source in the theme, mirroring the Pixelgeselle design system.
-- One folder per component under `src/components`, e.g. `components/card/Card.tsx`, with its data next to it.
-- SVG icons live in `src/assets/icons` and are imported as React components via `vite-plugin-svgr` (`icon.svg?react`). Use them through `components/icon/Icon.tsx`.
+- Kommentare nur für das „Warum“, das der Code nicht zeigt, auf Deutsch und höchstens ein, zwei Zeilen. Längere Erklärungen stehen in dieser README.
+- Eine Code-Datei hat höchstens 300 Zeilen und genau eine Aufgabe. Reine Inhaltsdateien in `src/content` sind davon ausgenommen.
+- Eine Section setzt Bausteine zusammen und gestaltet keine rohen Elemente selbst.
+- Texte stehen nie in Komponenten, sondern in `src/content`.
+- Jeder Gestaltungswert hat genau eine Quelle im Theme (`src/theme`), passend zum Pixelgeselle-Designsystem.
+- Wiederverwendbare Bausteine liegen in `src/components`, ein Ordner pro Baustein, z. B. `components/card/Card.tsx`, mit zugehöriger Logik daneben.
+- Ein Baustein, den nur eine Section braucht, liegt direkt im Ordner dieser Section, z. B. `sections/problems/DefectList.tsx`. Sobald eine zweite Stelle ihn braucht, zieht er nach `src/components`.
+- SVG-Icons liegen in `src/assets/icons` und werden über `vite-plugin-svgr` als React-Komponenten importiert (`icon.svg?react`). Genutzt werden sie über `components/icon/Icon.tsx`.
 
-### Structure
+### Struktur
 
 ```
 src/
-  assets/icons/   stroke icons as SVG, registered in index.ts
-  components/     reusable building blocks, one folder each
-  content/        all German copy, one file per section
-  hooks/          shared React hooks for motion: in view, active section, reduced motion, auto cycle
-  pages/          Home, Products, ProductDetailPage, Legal and NotFound, composed from sections
-  sections/       page sections, one folder each, composed from components
-  theme/          design tokens and the MUI theme
+  assets/         Icons als SVG (registriert in icons/index.ts) und Bilder
+  components/     wiederverwendbare Bausteine, ein Ordner pro Baustein
+  content/        alle deutschen Texte, eine Datei pro Section
+    products/     Produkt-Detailseiten: Typen, Liste der Produkte, Wein&Gut-Texte und -Preise
+  hooks/          gemeinsame React-Hooks: im Sichtbereich, aktiver Abschnitt, reduzierte Bewegung, automatischer Wechsel
+  lib/            kleine Hilfsfunktionen ohne Oberfläche: Routen, Demo-Links, Euro-Format
+  pages/          Home, Products, ProductDetailPage, Legal und NotFound, aus Sections zusammengesetzt
+  sections/       Abschnitte der Seiten, ein Ordner pro Section, mit ihren eigenen Bausteinen
+  theme/          Design-Tokens, Keyframes und das MUI-Theme
+scripts/          Vorrendern beim Build, Screenshots der Demos
 ```
 
-Sections in page order: Hero, Facts, Problems, Process, Packages, Examples, About (the team), Faq, Booking. Header and Footer wrap every page.
+Sections der Startseite in Reihenfolge: Hero, Facts, Problems, Process, Packages, Examples, About (das Team), Faq, Booking. Header und Footer umrahmen jede Seite.
 
-Reusable components:
+Wiederverwendbare Bausteine in `src/components`:
 
-| Component     | Purpose                                                            |
-| ------------- | ------------------------------------------------------------------ |
-| `Logo`        | Wordmark with the yellow pixel as the dot on the i                 |
-| `Section`     | Section frame with optional eyebrow, title and lead; backgrounds `paper`, `card`, `ink`, `brand` |
-| `Icon`        | Renders an icon from `assets/icons` by name                        |
-| `PixelStairs` | Decorative pixel staircase, the brand motif                        |
-| `AnimatedHeadline` | Hero headline: lines rise in, each full stop lands as a pixel, the last one yellow |
-| `PixelSite`   | Hero visual: a browser frame in which pixels build the demo sites, see Motion |
-| `Schedule`    | Construction schedule of the process, pinned and driven by scrolling on desktop |
-| `RollingNumber` | Digits roll like a mechanical counter; used for prices, facts and days |
-| `Reveal`      | Fades and lifts its children in once they scroll into view; with `mask` they rise out of an invisible line, used for section titles |
-| `Magnetic`    | Pulls a call to action slightly towards the mouse                   |
-| `PixelEdge`   | Pixel staircase between two sections of different colour            |
-| `VisuallyHidden` | Text for screen readers only                                     |
-| `FactList`    | Row of large numbers with a short label, the digits roll in        |
-| `Eyebrow`     | Small monospace label above a heading; with `index` it shows the section number, for example `02 —— So läuft dein Projekt` |
-| `CardGrid`    | Responsive grid for cards, 2 to 4 columns                          |
-| `InfoCard`    | Icon, title and text                                               |
-| `OldSiteSketch` | Phone showing a made-up outdated website (`OldSitePage`), with numbered markers on its defects |
-| `DefectMarker` | Square numbered marker like in an inspection report, turns yellow when active |
-| `DefectList`  | Numbered list of problems, styled as a list of defects             |
-| `StepCard`    | Numbered process step with duration                                |
-| `ModeSwitch`  | Two or more options as a sliding toggle; unused since the rental option was removed, kept for its return |
-| `SizeRow`     | One size of the price table: pages, contents, examples, price      |
-| `PagePixels`  | Number of pages as pixels, the size motif of the price table       |
-| `IncludedStrip` | Row of icons with what every size includes                       |
-| `LaunchOffer` | Yellow strip with the launch discount and the free places          |
-| `AddOnList`   | Add-ons with text and price                                        |
-| `PricingCard` | Package card with price, optional monthly note, features and button; used on product detail pages |
-| `BackLinkBar` | Yellow bar with a link back, at the top of the products pages     |
-| `ProductBand` | Full-width dark band with a large preview, a link under it, text, features and a button |
-| `VideoPlayer` | Self-hosted MP4 with poster, loads only on play                    |
-| `DownloadList` | List of files to download with title, details and text           |
-| `ProjectCard` | Example or reference project with image or placeholder, tilts towards the mouse; with `pageImage` its `PagePreview` scrolls through the whole page on hover |
-| `TeamCard`    | Team member with a large photo on top, role, background and personal email |
-| `FaqList`     | Accordion of questions and answers                                 |
-| `ContactForm` | Form with math captcha and honeypot, posts to `/api/contact.php`   |
-| `FormField`   | Label, input and error message in the style of the site           |
-| `PixelCheck`  | Pixel check mark that pops in after a message was sent             |
-| `Seo`         | Sets document title and robots meta per page                       |
-| `SkipLink`    | Keyboard link that jumps past the navigation                       |
+| Baustein | Aufgabe |
+| -------- | ------- |
+| `Logo` | Wortmarke mit dem gelben Pixel als i-Punkt |
+| `Header` | Kopfzeile mit Navigation, Scroll-Fortschritt als Pixelbalken und markiertem Abschnitt |
+| `Footer` | Fußzeile mit Links und Rechtstexten |
+| `Section` | Rahmen eines Abschnitts mit optionalem Label (mit Nummer), Titel und Einleitung; Hintergründe `paper`, `card`, `ink`, `brand` |
+| `Eyebrow` | Kleines Label in Monospace über einer Überschrift; mit `index` steht die Abschnittsnummer davor, z. B. `02 —— So läuft dein Projekt` |
+| `Icon` | Zeigt ein Icon aus `assets/icons` nach Namen |
+| `PixelStairs` | Dekorative Pixeltreppe, das Markenmotiv |
+| `PixelEdge` | Pixeltreppe zwischen zwei Abschnitten verschiedener Farbe |
+| `PixelSite` | Bild im Hero: ein Browserfenster, in dem Pixel die Demo-Seiten bauen, siehe Bewegung |
+| `RollingNumber` | Ziffern rollen wie ein Zählwerk; für Preise, Fakten und Tage |
+| `Reveal` | Blendet Inhalte beim Reinscrollen ein; mit `mask` steigen sie aus einer unsichtbaren Linie auf, so bei Section-Titeln |
+| `Magnetic` | Zieht einen Button leicht zur Maus |
+| `VisuallyHidden` | Text nur für Screenreader |
+| `SkipLink` | Tastatur-Link, der die Navigation überspringt |
+| `Seo` | Setzt Titel und Robots-Meta pro Seite |
+| `CardGrid` | Responsives Raster für Karten, 2 bis 4 Spalten |
+| `InfoCard` | Icon, Titel und Text |
+| `ProjectCard` | Beispiel- oder Referenzprojekt mit Bild oder Platzhalter, kippt zur Maus; mit `pageImage` scrollt `PagePreview` beim Hovern durch die ganze Seite |
+| `FaqList` | Aufklappbare Fragen und Antworten |
+| `AddOnList` | Zusatzleistungen mit Text und Preis |
+| `PricingCard` | Paketkarte mit Preis, optionalem Monatshinweis, Leistungen und Button; auf Produkt-Detailseiten |
+| `BackLinkBar` | Gelber Balken mit Rücklink, oben auf den Produktseiten |
+| `ProductBand` | Dunkles Band über die volle Breite mit großem Vorschaubild, Text, Leistungen und Buttons |
+| `VideoPlayer` | Selbst gehostetes MP4 mit Vorschaubild, lädt erst beim Abspielen |
+| `DownloadList` | Dateien zum Herunterladen mit Titel, Angaben und Text |
 
-There is no router. `App.tsx` receives the path as a prop, matches it against the legal pages in `src/content/legal.ts` and renders `Home` otherwise.
+Bausteine, die nur eine Section nutzt, liegen in deren Ordner:
 
-### Prerendering
+| Section | Bausteine |
+| ------- | --------- |
+| `sections/hero` | `AnimatedHeadline`: Zeilen steigen auf, jeder Punkt landet als Pixel, der letzte gelb |
+| `sections/facts` | `FactList`: große Zahlen mit kurzem Text, die Ziffern rollen ein |
+| `sections/problems` | `OldSiteSketch` mit `OldSitePage`: Handy mit einer erfundenen alten Website und nummerierten Markern; `DefectMarker`: quadratischer Marker wie im Mängelprotokoll; `DefectList`: die Probleme als Mängelliste |
+| `sections/process` | `Schedule`: Bauzeitenplan des Ablaufs, auf dem Desktop fixiert und vom Scrollen gesteuert; `StepCard`: nummerierter Schritt mit Dauer |
+| `sections/packages` | `SizeRow` mit `sizeColumns`: eine Größe der Preistabelle; `PagePixels`: Seitenzahl als Pixel; `IncludedStrip`: was jede Größe enthält; `LaunchOffer`: gelber Streifen mit Startrabatt und freien Plätzen |
+| `sections/about` | `TeamCard`: Teammitglied mit großem Foto, Rolle, Werdegang und eigener E-Mail |
+| `sections/booking` | `ContactForm`: Formular mit Rechenaufgabe und Honeypot, sendet an `/api/contact.php`; dazu `FormField`, `SubmitButton`, `ContactSuccess`, `PixelCheck`, `contactFields`, `fetchChallenge` und `validateContact` (mit Test) |
 
-`yarn build` renders every route to static HTML, so the content, the styles and the meta tags arrive with the first response instead of after the JavaScript:
+Es gibt keinen Router. `App.tsx` bekommt den Pfad als Prop und `resolvePage` in `src/lib/routes.ts` entscheidet, welche Seite gezeigt wird.
 
-1. `vite build` builds the client to `dist/`.
-2. `vite build --ssr src/entry-server.tsx` builds a Node version of the app to `dist-ssr/`.
-3. `scripts/prerender.js` renders every route in `src/content/routes.ts` (`/`, `/produkte`, `/produkte/weingut`, `/impressum`, `/datenschutz` and the error page `/404`) with `renderToString`, extracts the Emotion styles with `@emotion/server` and writes `dist/index.html`, `dist/produkte.html`, `dist/produkte/weingut.html`, `dist/impressum.html`, `dist/datenschutz.html` and `dist/404.html`. It writes `dist/sitemap.xml` from the indexable routes, with the date of the deployed commit as `lastmod`. Then it deletes `dist-ssr/`.
+### Vorrendern
 
-A new page is a new entry in `src/content/routes.ts`; mark it `indexable` and it lands in the sitemap.
+`yarn build` rendert jede Route als statisches HTML, damit Inhalt, Styles und Meta-Tags mit der ersten Antwort kommen statt erst nach dem JavaScript:
 
-### Products page
+1. `vite build` baut den Client nach `dist/`.
+2. `vite build --ssr src/entry-server.tsx` baut eine Node-Version der App nach `dist-ssr/`.
+3. `scripts/prerender.js` rendert jede Route aus `src/lib/routes.ts` (`/`, `/produkte`, `/produkte/weingut`, `/impressum`, `/datenschutz` und die Fehlerseite `/404`) mit `renderToString`, zieht die Emotion-Styles mit `@emotion/server` heraus und schreibt `dist/index.html`, `dist/produkte.html`, `dist/produkte/weingut.html`, `dist/impressum.html`, `dist/datenschutz.html` und `dist/404.html`. Aus den indexierbaren Routen schreibt es `dist/sitemap.xml`, mit dem Datum des deployten Commits als `lastmod`. Danach löscht es `dist-ssr/`.
 
-`/produkte` shows what Pixelgesellen builds besides websites for trades. It is linked as „Weitere Produkte“ in the navigation, „Produkte“ in the second header row on phones. Copy and the list of products are in `src/content/products.ts`:
+Eine neue Seite ist ein neuer Eintrag in `src/lib/routes.ts`; mit `indexable` landet sie in der Sitemap.
 
-- A yellow bar at the top leads back to the websites for trades.
-- `FeaturedProduct` puts one finished product into a full-width dark band (`ProductBand`), with a large preview and the text next to it. Today that is Wein&Gut, the winery template by Alexander Sanwald. The link under the preview and the button „Zum Projekt“ lead to its detail page.
-- Products in progress use `ProjectCard` with a `status` instead of a link, in the same grid as the examples on the home page.
+`src/main.tsx` hydriert das vorgerenderte HTML und rendert in `yarn dev`, wo der Root leer ist, ganz normal. Code, der `window` oder `document` liest, muss deshalb in einem Effect laufen, nicht beim Rendern, und der erste Render darf nicht von Uhrzeit, Zufallswerten oder Media Queries abhängen. `useMediaQuery` läuft deshalb ohne `noSsr`: Es liefert erst den Server-Wert und direkt nach der Hydration den echten.
 
-The preview `src/assets/images/products/weingut.jpg` is a screenshot of the demo at 1440 × 900 without its demo banner. Take a new one when the demo changes.
+Der Kopf (`<!--app-head-->` in `index.html`) entsteht aus den Inhalten: Titel, Beschreibung, Canonical, Robots, Open Graph und das JSON-LD in `src/content/seo.ts` lesen die Preise aus `src/content/packages.ts`, damit Meta-Tags und Preistabelle nie auseinanderlaufen.
 
-### Product detail pages
+### Produktseite
 
-`/produkte/weingut` is the detail page of Wein&Gut. `pages/ProductDetailPage.tsx` builds every detail page from one content object of type `ProductDetail` (`src/content/productDetail.ts`), so a second product only needs a new content file and an entry in `src/content/productDetails.ts`. The page shows, from top to bottom:
+`/produkte` zeigt, was die Pixelgesellen außer Websites fürs Handwerk bauen. In der Navigation heißt sie „Weitere Produkte“, in der zweiten Kopfzeile auf dem Handy „Produkte“. Texte und Produktliste stehen in `src/content/products.ts`:
 
-1. A yellow bar back to all products.
-2. `ProductBand` with the preview, a link to the live demo under it and the button „Live-Demo ansehen“.
-3. `ProductParts`: website, shop and administration as `InfoCard`s.
-4. `ProductVideo`: the explainer video with its poster.
-5. `ProductPricing`: the packages Traube, Rebe and Weinberg as `PricingCard`s, then the optional service packages as `AddOnList`.
-6. `ProductDownloads`: the three PDFs.
-7. `ProductContact`: a yellow band that leads to the booking on the home page.
+- Ein gelber Balken oben führt zurück zu den Websites fürs Handwerk.
+- `FeaturedProduct` zeigt ein fertiges Produkt in einem dunklen Band (`ProductBand`) mit großem Vorschaubild und Text daneben. Das ist heute Wein&Gut, die Vorlage für Weingüter von Alexander Sanwald. Vorschaubild, Textlink darunter und der gelbe Button „Details“ führen zur Detailseite, der weiße Button „Demo starten“ zur Live-Demo.
+- Produkte in Arbeit nutzen `ProjectCard` mit `status` statt Link, im selben Raster wie die Beispiele auf der Startseite.
 
-Copy is in `src/content/weingut.ts`, prices in `src/content/weingutPricing.ts`. The prices follow the PDF „Leistungen und Kosten“; change both together.
+Das Vorschaubild `src/assets/images/products/weingut.jpg` ist ein Screenshot der Demo bei 1440 × 900 ohne Demo-Banner. Bei Änderungen an der Demo neu aufnehmen.
 
-Files of the detail page live in `public/` and are copied to `dist/` unchanged:
+### Produkt-Detailseiten
 
-| File | Source |
-| ---- | ------ |
+`/produkte/weingut` ist die Detailseite von Wein&Gut. `pages/ProductDetailPage.tsx` baut jede Detailseite aus einem Inhaltsobjekt vom Typ `ProductDetail` (`src/content/products/productDetail.ts`). Ein zweites Produkt braucht also nur eine neue Inhaltsdatei in `src/content/products/` und einen Eintrag in `src/content/products/productDetails.ts`. Die Seite zeigt von oben nach unten:
+
+1. Einen gelben Balken zurück zu allen Produkten.
+2. `ProductBand` mit Vorschaubild und dem Button „Live-Demo ansehen“.
+3. `ProductParts`: Website, Shop und Verwaltung als `InfoCard`s.
+4. `ProductVideo`: das Erklärvideo mit Vorschaubild.
+5. `ProductPricing`: die Pakete Traube, Rebe und Weinberg als `PricingCard`s, danach die optionalen Betreuungspakete als `AddOnList`.
+6. `ProductDownloads`: die drei PDFs.
+7. `ProductContact`: ein gelbes Band, das zur Terminbuchung auf der Startseite führt.
+
+Die fünf Sections einer Detailseite liegen gemeinsam in `sections/productDetail/`, weil sie nur zusammen vorkommen. Texte stehen in `src/content/products/weingut.ts`, Preise in `src/content/products/weingutPricing.ts`. Die Preise folgen dem PDF „Leistungen und Kosten“; beides immer zusammen ändern.
+
+Die Dateien der Detailseite liegen in `public/` und werden unverändert nach `dist/` kopiert:
+
+| Datei | Quelle |
+| ----- | ------ |
 | `public/downloads/wein-und-gut-shop-und-website.pdf` | Wein-und-Gut-Endkunden-Entwurf |
 | `public/downloads/wein-und-gut-verwaltung-keller.pdf` | Wein-und-Gut-Backend-Entwurf |
 | `public/downloads/wein-und-gut-leistungen-und-kosten.pdf` | Wein-und-Gut-Leistungen-und-Kosten |
-| `public/videos/wein-und-gut-keller.mp4` | Wein-und-Gut-Erklaervideo-Keller, 1920 × 1080, about 2 minutes, 9.7 MB |
-| `public/videos/wein-und-gut-keller.jpg` | Frame at 4 seconds, the poster of the video |
+| `public/videos/wein-und-gut-keller.mp4` | Wein-und-Gut-Erklaervideo-Keller, 1920 × 1080, etwa 2 Minuten, 9,7 MB |
+| `public/videos/wein-und-gut-keller.jpg` | Bild bei Sekunde 4, das Vorschaubild des Videos |
 
-The file names carry no version, so a new version of a PDF replaces the old file under the same name and the links stay valid. Update page count and size in `src/content/weingut.ts`. The video is part of the repository on purpose: an upload by FTP would be deleted by the next deployment, because rsync runs with `--delete`, and YouTube or Vimeo would load content from another provider, which the privacy policy rules out. The player loads nothing until play is pressed (`preload="none"`).
+Die Dateinamen enthalten keine Version: Eine neue Fassung eines PDFs ersetzt die alte unter demselben Namen, und die Links bleiben gültig. Seitenzahl und Größe in `src/content/products/weingut.ts` anpassen. Das Video liegt absichtlich im Repository: Ein Upload per FTP würde beim nächsten Deployment gelöscht, weil rsync mit `--delete` läuft, und YouTube oder Vimeo würden Inhalte von einem anderen Anbieter laden, was die Datenschutzerklärung ausschließt. Der Player lädt nichts, bis jemand auf Abspielen drückt (`preload="none"`).
 
-`src/main.tsx` hydrates the prerendered markup and falls back to a normal render in `yarn dev`, where the root is empty. Code that reads `window` or `document` must therefore run in an effect, not during render, and the first render must not depend on the time, on random values or on media queries. `useMediaQuery` therefore runs without `noSsr`, so it returns the server value first and the real one right after hydration.
+### Vor dem Livegang
 
-The head (`<!--app-head-->` in `index.html`) is generated from content: title, description, canonical, robots, Open Graph and the JSON-LD in `src/content/seo.ts` read the prices from `src/content/packages.ts`, so the meta tags cannot drift from the price table.
+Die erste Version enthält Platzhalter, die vor dem Livegang ersetzt werden müssen:
 
-### Before launch
+- Impressum und Datenschutz in `src/content/legal.ts`: geschrieben für Daniel von Boros als Alleininhaber, bis die GbR gegründet ist, dann den Anbieter auf die GbR umstellen. Die Datenschutzerklärung deckt all-inkl als Hosting und Mail, Server-Logs, E-Mail, das Kontaktformular, den cal.com-Link und die selbst gehosteten Schriften ab. Vor jedem weiteren Dienst erweitern. Es gibt keine Telefonnummer, das Kontaktformular ist neben der E-Mail der zweite schnelle Weg.
+- Domain und E-Mail: `pixelgesellen.de` und `kontakt@pixelgesellen.de` stehen in `src/content/site.ts` und `public/robots.txt`; die Sitemap entsteht aus `site.url`. Die persönlichen Adressen `daniel@` und `alex@pixelgesellen.de` stehen in `src/content/about.ts`.
+- Terminbuchung: der cal.com-Link in `src/content/site.ts`. Um den Kalender einzubetten statt zu verlinken, das auskommentierte iframe in `src/sections/booking/Booking.tsx` aktivieren.
+- Kontaktformular: das Postfach `noreply@pixelgesellen.de` im KAS anlegen und `contact-config.php` auf den Server legen, siehe Kontaktformular. Danach eine Testnachricht von der Live-Seite schicken.
+- Preise: Die Größen S, M und L in `src/content/packages.ts` sind Startwerte, die nach dem ersten Projekt kalibriert werden. Der Mehrwertsteuer-Hinweis geht von regulärer Umsatzsteuer aus; bei Kleinunternehmerregelung ändern.
+- Startangebot: `referenceSlotsLeft` in `src/content/packages.ts` zählt die freien Plätze des Startrabatts. Mit jedem neuen Kunden verringern und den Streifen entfernen, wenn er bei null ist.
+- Hosting in der Betreuung: Webspace weiterzuverkaufen braucht einen Reseller-Vertrag bei all-inkl.
+- Fotos: Die Teamkarten zeigen das Foto aus `photo` in `src/content/about.ts`. Mit `photoPosition` lässt sich pro Person einstellen, welcher Teil im Rahmen zu sehen ist. Echte Arbeitsfotos würden die Seite stärker machen als Porträts.
+- Beispiele: Die vier Demo-Seiten liegen im Repository `pixelgeselle-demos` und sind unter `https://demos.pixelgesellen.de/<seite>/` verlinkt. Sie müssen vor dieser Seite deployt sein, sonst führen die Links ins Leere. Die Kartenbilder laden von `/catalog/<seite>.jpg` auf der Demo-Subdomain; solange es sie nicht gibt, zeigen die Karten ihre Farbe und die Pixeltreppe. Eine echte Referenz ist als auskommentierter Eintrag in `src/content/examples.ts` vorbereitet; aktivieren, sobald der Kunde zugestimmt hat.
 
-The first version contains placeholders that must be replaced before the site goes live:
+### Kontaktformular
 
-- Imprint and privacy policy in `src/content/legal.ts`: written for Daniel von Boros as sole owner until the GbR is founded, then switch the provider to the GbR. The privacy policy covers all-inkl hosting and mail, server logs, email, the contact form, the cal.com link and the self-hosted fonts. Extend it before adding any other service. There is no phone number, the contact form is the second quick contact route next to email.
-- Domain and email: `pixelgesellen.de` and `kontakt@pixelgesellen.de` are assumed in `src/content/site.ts` and `public/robots.txt`; the sitemap is generated from `site.url`. The personal addresses `daniel@` and `alex@pixelgesellen.de` are in `src/content/about.ts`.
-- Booking: the cal.com link in `src/content/site.ts`. To embed the calendar instead of linking to it, uncomment the iframe in `src/sections/booking/Booking.tsx`.
-- Contact form: create the mailbox `noreply@pixelgesellen.de` in KAS and put `contact-config.php` on the server, see Contact form below. Then send one test message from the live site.
-- Prices: the sizes S, M and L in `src/content/packages.ts` are starting values to calibrate after the first project. The VAT note assumes regular VAT; change it if the small business rule applies.
-- Launch offer: `referenceSlotsLeft` in `src/content/packages.ts` counts the free places of the launch discount. Lower it with every new client and remove the strip when it reaches zero.
-- Hosting in the care plan: reselling webspace requires an all-inkl reseller contract.
-- Photos: the team cards show a placeholder until `photo` is set for each member in `src/content/about.ts`.
-- Examples: the four demo sites live in the `pixelgeselle-demos` repository and are linked at `https://demos.pixelgesellen.de/<site>/`. Deploy them before this site, otherwise the example links lead nowhere. The card images are screenshots of the demo home pages and load from `/catalog/<site>.jpg` on the demo subdomain; until they exist, the cards show their colour and the pixel staircase. A real reference is prepared as a commented entry in `src/content/examples.ts`; activate it once the client has agreed.
+Das Formular steht im Buchungsabschnitt neben dem Kalender-Link. `ContactForm` lädt eine kleine Rechenaufgabe von `public/api/contact.php`, das Vite nach `dist/api/contact.php` kopiert, und schickt die Nachricht dorthin. Das Skript läuft bei all-inkl mit PHP 8.1 oder neuer und sendet mit `mail()`:
 
-### Contact form
+- Von `Pixelgesellen <noreply@pixelgesellen.de>` an `kontakt@pixelgesellen.de`. Reply-To ist der Besucher, eine Antwort auf die Mail geht also an ihn.
+- Betreff `Kontaktformular: <Betrieb oder Name>`, reiner Text mit Name, Betrieb, E-Mail, Telefon und Nachricht.
+- Spamschutz ohne Dritte: eine mit einem Secret signierte Rechenaufgabe, mindestens 3 Sekunden zwischen Laden der Aufgabe und Senden, ein verstecktes Honeypot-Feld, eine Prüfung des Origin-Headers und höchstens 5 Nachrichten pro Stunde und Verbindung. Gespeichert wird nur die gehashte Verbindung für das Limit; Einträge älter als eine Stunde werden beim nächsten Senden gelöscht, wie die Datenschutzerklärung sagt.
 
-The form sits in the booking section next to the calendar link. `ContactForm` loads a small math task from `public/api/contact.php`, which Vite copies to `dist/api/contact.php`, and posts the message there. The script runs on all-inkl with PHP 8.1 or newer and sends the message with `mail()`:
+Die Eingaben werden im Browser von `validateContact` geprüft und auf dem Server noch einmal. Der Test dazu läuft mit `yarn test`.
 
-- From `Pixelgesellen <noreply@pixelgesellen.de>`, to `kontakt@pixelgesellen.de`. Reply-To is the visitor, so answering the mail answers them.
-- Subject `Kontaktformular: <Betrieb or Name>`, plain text with name, business, email, phone and message.
-- Spam protection without third parties: a math task signed with a secret, a minimum of 3 seconds between loading the task and sending, a hidden honeypot field, a check of the Origin header and at most 5 messages per hour and connection. Nothing is stored except the hashed connection for the rate limit, and entries older than an hour are deleted on the next submission, as the privacy policy states.
+Das Skript ist dasselbe wie bei raumideenwerk. Es liest Empfänger, Absender und Secret aus `contact-config.php` eine Ebene über dem Web-Root, damit das Secret nie im Repository liegt und mehrere Domains des Accounts die Datei teilen können. `server/contact-config.example.php` zeigt den Eintrag für diese Seite:
 
-The script is the same as on raumideenwerk. It reads recipient, sender and secret from `contact-config.php` one level above the web root, so the secret is never part of the repository and several domains of the account can share the file. `server/contact-config.example.php` shows the entry for this site:
+1. Im KAS das Postfach `noreply@pixelgesellen.de` anlegen, damit der Absender existiert und Bounces ankommen. `kontakt@pixelgesellen.de` muss ebenfalls existieren.
+2. Ein Secret erzeugen mit `openssl rand -hex 32`.
+3. Den Eintrag in `contact-config.php` neben den Domain-Ordnern auf dem Server ergänzen, oder das Beispiel unter diesem Namen hochladen, und das Secret einsetzen.
 
-1. In KAS create the mailbox `noreply@pixelgesellen.de`, so the sender exists and bounces have a place to go. `kontakt@pixelgesellen.de` must exist as well.
-2. Generate a secret with `openssl rand -hex 32`.
-3. Add the entry to `contact-config.php` next to the domain folders on the server, or upload the example as that file, and replace the secret.
-
-In `yarn dev` a small mock in `vite.config.ts` answers instead of PHP: the task is always `3 + 4`, and nothing is sent. The deployment fails if `dist/api/contact.php` is missing.
+In `yarn dev` antwortet statt PHP ein kleiner Mock in `vite.config.ts`: Die Aufgabe ist immer `3 + 4`, und nichts wird gesendet. Das Deployment schlägt fehl, wenn `dist/api/contact.php` fehlt.
 
 ### Theme
 
-`src/theme/tokens.ts` holds the raw values of the design system: colours, fonts, radii and layout sizes. `src/theme/theme.ts` turns them into an MUI theme via `createAppTheme(accent)`.
+`src/theme/tokens.ts` enthält die Rohwerte des Designsystems: Farben, Schriften, Radien und Layout-Größen. `src/theme/theme.ts` macht daraus mit `createAppTheme(accent)` ein MUI-Theme.
 
-The palette separates two accents:
+Die Palette trennt zwei Akzente:
 
-- `palette.brand` is always Zollstock yellow. It marks the brand itself: the pixel in the logo, the favicon, small highlights.
-- `palette.primary` is the industry accent used by buttons and emphasis. It defaults to yellow. An industry page passes another accent from `accents` (`petrol`, `brick`) to `createAppTheme`, and nothing else changes.
+- `palette.brand` ist immer Zollstock-Gelb. Es kennzeichnet die Marke selbst: den Pixel im Logo, das Favicon, kleine Hervorhebungen.
+- `palette.primary` ist der Branchen-Akzent für Buttons und Betonungen. Standard ist Gelb. Eine Branchen-Seite übergibt einen anderen Akzent aus `accents` (`petrol`, `brick`) an `createAppTheme`, sonst ändert sich nichts.
 
-Yellow is a surface colour only. Text on yellow is always `ink`; yellow text on `paper` is not readable and is never used.
+Gelb ist nur eine Flächenfarbe. Text auf Gelb ist immer `ink`; gelber Text auf `paper` ist nicht lesbar und kommt nie vor.
 
-Components may use the neutral tokens (`ink`, `paper`, `line`, …) and the brand yellow from `tokens.ts` directly, because they never change with the accent. Anything that should follow the industry accent, such as buttons and the focus glow of form fields, reads `palette.primary` from the theme instead.
+Komponenten dürfen die neutralen Tokens (`ink`, `paper`, `line`, …) und das Marken-Gelb aus `tokens.ts` direkt nutzen, weil sie sich nie mit dem Akzent ändern. Alles, was dem Branchen-Akzent folgen soll, etwa Buttons und der Fokus-Schein von Formularfeldern, liest `palette.primary` aus dem Theme.
 
-Headings use `text-wrap: balance` and body text `text-wrap: pretty` from the theme, so lines break evenly without manual line breaks.
+Überschriften nutzen `text-wrap: balance` und Fließtext `text-wrap: pretty` aus dem Theme, damit Zeilen ohne manuelle Umbrüche gleichmäßig brechen.
 
-### Motion
+### Bewegung
 
-Every animation has a job: it shows how a website is built from pixels in 14 days, or it confirms an action. Durations, easings and the stagger live in `motion` in `src/theme/tokens.ts`, the keyframes in `src/theme/keyframes.ts`.
+Jede Animation hat eine Aufgabe: Sie zeigt, wie aus Pixeln in 14 Tagen eine Website wird, oder sie bestätigt eine Aktion. Dauern, Kurven und Versatz stehen in `motion` in `src/theme/tokens.ts`, die Keyframes in `src/theme/keyframes.ts`.
 
-- **Hero:** `PixelSite` draws a 24 × 16 grid on a canvas. The layouts of three demo sites are rectangles in `components/pixelSite/layouts.ts`. `pixelEngine.ts` moves one pixel per cell with spring physics: the first site drops in row by row, the next ones rearrange from the current pixels. A day counter runs to 14, then the frame shows "Online" and `photoLayer.ts` turns the pixels into the real screenshot of the demo (`demos.pixelgesellen.de/catalog/<slug>.jpg`), cell by cell along a diagonal. Before the next site the screenshot breaks up again. The mouse pushes pixels aside. The loop pauses when the canvas is out of view or the tab is hidden, and only redraws while something moves.
-- **Process:** on desktop `Schedule` pins itself while the visitor scrolls through 260 % of the viewport height. Scrolling sets one CSS variable `--t` from 0 to 15; every cell of the schedule computes its fill from it in CSS, so a scroll frame costs no React render. On phones the schedule plays once when it comes into view, and all four steps are shown as cards.
-- **Problems:** the old website in the phone gets its numbered markers when the section comes into view. The list highlights one defect after another together with its marker, until the visitor points at an item.
-- **Examples:** each card has a full-page screenshot in `src/assets/images/examples/`. With a mouse it scrolls from top to bottom while the pointer is on the card; on touch screens it scrolls up and down on its own. The screenshot only loads once the card is near the viewport. When a demo changes, run `node scripts/capturePages.js raumton phase firstlinie ahrens` (macOS with Google Chrome).
-- **Section titles:** rise out of a line like the hero headline. The eyebrows number the sections of the home page in page order; the number is the `index` in each intro object in `src/content/`.
-- **Numbers:** prices, facts and the day counter use `RollingNumber`. Screen readers get the plain value.
-- **Details:** section headers and card grids reveal with a stagger, the header shows the scroll progress as a pixel bar and marks the current section, cards follow the mouse, and `PixelEdge` builds a staircase into the dark and yellow sections.
+- **Hero:** `PixelSite` zeichnet ein Raster von 24 × 16 auf ein Canvas. Die Layouts von drei Demo-Seiten sind Rechtecke in `components/pixelSite/layouts.ts`. `pixelEngine.ts` bewegt einen Pixel pro Zelle mit Federphysik: Die erste Seite fällt Zeile für Zeile ein, die nächsten ordnen sich aus den vorhandenen Pixeln um. Ein Tageszähler läuft bis 14, dann zeigt das Fenster „Online“, und `photoLayer.ts` verwandelt die Pixel Zelle für Zelle entlang einer Diagonale in den echten Screenshot der Demo (`demos.pixelgesellen.de/catalog/<slug>.jpg`). Vor der nächsten Seite zerfällt der Screenshot wieder. Die Maus schiebt Pixel beiseite. Die Schleife pausiert, wenn das Canvas nicht sichtbar oder der Tab verborgen ist, und zeichnet nur, solange sich etwas bewegt.
+- **Ablauf:** Auf dem Desktop fixiert sich `Schedule`, während man durch 260 % der Fensterhöhe scrollt. Das Scrollen setzt eine CSS-Variable `--t` von 0 bis 15; jede Zelle des Plans berechnet ihre Füllung daraus in CSS, ein Scroll-Frame kostet also keinen React-Render. Auf dem Handy läuft der Plan einmal ab, sobald er sichtbar ist, und alle vier Schritte stehen als Karten darunter.
+- **Kennst du das?:** Die alte Website im Handy bekommt ihre nummerierten Marker, sobald der Abschnitt sichtbar ist. Die Liste hebt einen Mangel nach dem anderen hervor, zusammen mit seinem Marker, bis der Besucher auf einen Punkt zeigt.
+- **Beispiele:** Jede Karte hat einen ganzseitigen Screenshot in `src/assets/images/examples/`. Mit Maus scrollt er von oben nach unten, solange der Zeiger auf der Karte ist; auf Touchscreens scrollt er von selbst auf und ab. Der Screenshot lädt erst, wenn die Karte in der Nähe des Sichtbereichs ist. Ändert sich eine Demo, `node scripts/capturePages.js raumton phase firstlinie ahrens` ausführen (macOS mit Google Chrome).
+- **Section-Titel:** steigen aus einer Linie auf wie die Hero-Überschrift. Die Labels nummerieren die Abschnitte der Startseite in Reihenfolge; die Nummer ist der `index` im jeweiligen Intro-Objekt in `src/content/`. Ändert sich die Reihenfolge, die Nummern dort anpassen.
+- **Zahlen:** Preise, Fakten und der Tageszähler nutzen `RollingNumber`. Screenreader bekommen den einfachen Wert.
+- **Details:** Section-Köpfe und Kartenraster blenden versetzt ein, der Header zeigt den Scroll-Fortschritt als Pixelbalken und markiert den aktuellen Abschnitt, Karten folgen der Maus, und `PixelEdge` baut eine Treppe in die dunklen und gelben Abschnitte.
 
-Motion is calm and precise: one easing for entrances (`motion.ease.out`), `motion.ease.spring` only settles with a barely visible overshoot, and nothing bounces.
+Die Bewegung ist ruhig und präzise: eine Kurve für Einblendungen (`motion.ease.out`), `motion.ease.spring` kommt nur mit kaum sichtbarem Überschwingen zur Ruhe, und nichts federt.
 
-`prefers-reduced-motion` is respected everywhere: the canvas shows the first site still, the schedule is shown complete, and the theme turns off all transitions, delays and loops.
+`prefers-reduced-motion` wird überall beachtet: Das Canvas zeigt die erste Seite still, der Bauzeitenplan erscheint vollständig, und das Theme schaltet alle Übergänge, Verzögerungen und Schleifen ab.
 
-### Fonts
+### Schriften
 
-Bricolage Grotesque for headings, Figtree for text and IBM Plex Mono for the small labels and section numbers (`fonts.mono`). All three typefaces are self-hosted through Fontsource and bundled by Vite. Nothing is loaded from Google Fonts: embedding Google Fonts sends the visitor's IP address to Google, which German courts have ruled a GDPR violation (LG München I, 3 O 17493/20). Only the Latin subset and the weights in use are imported in `src/main.tsx`.
+Bricolage Grotesque für Überschriften, Figtree für Text und IBM Plex Mono für die kleinen Labels und Abschnittsnummern (`fonts.mono`). Alle drei sind über Fontsource selbst gehostet und werden von Vite gebündelt. Nichts wird von Google Fonts geladen: Das Einbinden von Google Fonts überträgt die IP-Adresse der Besucher an Google, was deutsche Gerichte als DSGVO-Verstoß gewertet haben (LG München I, 3 O 17493/20). In `src/main.tsx` werden nur der lateinische Zeichensatz und die genutzten Schnitte importiert.
 
-### Tools used
+### Werkzeuge
 
-| Property          | Tool                           |
-| ----------------- | ------------------------------ |
-| Language          | TypeScript                     |
-| Library           | React 19                       |
-| Build tool        | Vite 6                         |
-| Component library | MUI v6                         |
-| Styling           | Emotion, via the MUI `sx` prop |
-| Linting           | ESLint 9, typescript-eslint    |
-| Icons             | vite-plugin-svgr               |
-| Typefaces         | Bricolage Grotesque, Figtree, self-hosted via Fontsource |
-| Package manager   | yarn                           |
-| Hosting           | all-inkl, static               |
+| Bereich | Werkzeug |
+| ------- | -------- |
+| Sprache | TypeScript |
+| Bibliothek | React 19 |
+| Build | Vite 6 |
+| Komponenten | MUI v6 |
+| Styling | Emotion, über die MUI-Prop `sx` |
+| Linting | ESLint 9, typescript-eslint |
+| Tests | `node:test`, ohne weitere Abhängigkeit |
+| Icons | vite-plugin-svgr |
+| Schriften | Bricolage Grotesque, Figtree, IBM Plex Mono, selbst gehostet über Fontsource |
+| Paketmanager | yarn |
+| Hosting | all-inkl, statisch |
 
-### Dependencies
+### Abhängigkeiten
 
 <ul>
 <li>@emotion/cache</li>
@@ -219,12 +225,13 @@ Bricolage Grotesque for headings, Figtree for text and IBM Plex Mono for the sma
 <li>@emotion/styled</li>
 <li>@fontsource/bricolage-grotesque</li>
 <li>@fontsource/figtree</li>
+<li>@fontsource/ibm-plex-mono</li>
 <li>@mui/material</li>
 <li>react</li>
 <li>react-dom</li>
 </ul>
 
-Dev dependencies
+Entwicklungs-Abhängigkeiten
 
 <ul>
 <li>@eslint/js</li>
@@ -241,34 +248,43 @@ Dev dependencies
 <li>vite-plugin-svgr</li>
 </ul>
 
-### Scripts
+### Skripte
 
 ```
-yarn dev       start the dev server
-yarn build     typecheck, build and prerender to dist/
-yarn lint      run ESLint
-yarn preview   serve the production build locally
+yarn dev       Dev-Server starten
+yarn build     Typen prüfen, bauen und nach dist/ vorrendern
+yarn lint      ESLint ausführen
+yarn test      Tests ausführen (*.test.js unter src/)
+yarn preview   den Produktions-Build lokal ausliefern
 ```
 
 ### Deployment
 
-Every push to `main` builds the site and uploads `dist/` to all-inkl via rsync over SSH (`.github/workflows/deploy.yml`). Lint and build must pass, otherwise nothing is uploaded. A second push cancels a deployment that is still running, so two uploads never overlap on the same target. The workflow can also be started by hand with a dry run that only lists the changes.
+Jeder Push auf `main` baut die Seite und lädt `dist/` per rsync über SSH zu all-inkl hoch (`.github/workflows/deploy.yml`). Lint und Build müssen durchlaufen, sonst wird nichts hochgeladen. Ein zweiter Push bricht ein noch laufendes Deployment ab, damit sich nie zwei Uploads auf demselben Ziel überschneiden. Der Workflow lässt sich auch von Hand starten, mit einem Probelauf, der nur die Änderungen auflistet.
 
-Required repository secrets:
+Nötige Repository-Secrets:
 
-| Secret            | Content                                              |
-| ----------------- | ---------------------------------------------------- |
-| `SSH_PRIVATE_KEY` | Private key of a deploy key added to the all-inkl account |
-| `SSH_KNOWN_HOSTS` | Output of `ssh-keyscan <host>`, so the host key is pinned instead of trusted blindly |
-| `SSH_USER`        | SSH user of the all-inkl account                     |
-| `SSH_HOST`        | SSH host of the all-inkl account                     |
-| `SSH_TARGET`      | Target folder on the server, e.g. `/www/htdocs/<user>/pixelgesellen.de/` |
+| Secret | Inhalt |
+| ------ | ------ |
+| `SSH_PRIVATE_KEY` | Privater Schlüssel eines Deploy-Keys, der im all-inkl-Account hinterlegt ist |
+| `SSH_KNOWN_HOSTS` | Ausgabe von `ssh-keyscan <host>`, damit der Host-Schlüssel festgelegt ist statt blind vertraut |
+| `SSH_USER` | SSH-Benutzer des all-inkl-Accounts |
+| `SSH_HOST` | SSH-Host des all-inkl-Accounts |
+| `SSH_TARGET` | Zielordner auf dem Server, z. B. `/www/htdocs/<user>/pixelgesellen.de/` |
 
-`public/.htaccess` sends `http://` and `www.` to `https://pixelgesellen.de` in one 301, removes trailing slashes, serves `/produkte`, `/produkte/weingut`, `/impressum` and `/datenschutz` from their prerendered `.html` files. The page rule comes before the folder rule, because `/produkte` is a page and also the folder of `produkte/weingut.html`; `/produkte/` redirects to `/produkte` for the same reason, and `DirectorySlash Off` stops Apache from adding a slash to `/produkte` on its own, which would otherwise end in an endless redirect and answers every other unknown path with status 404 and `404.html`. It sets HSTS and caches the hashed files in `/assets/` for a year. The rules were tested against Apache 2.4; `yarn preview` does not read them and serves `index.html` for unknown paths. `/api/contact.php` is a file and is executed by PHP. `contact-config.php` lies above the target folder and is not touched by rsync.
+`public/.htaccess` leitet `http://` und `www.` in einer 301 auf `https://pixelgesellen.de` um, entfernt Schrägstriche am Ende und liefert `/produkte`, `/produkte/weingut`, `/impressum` und `/datenschutz` aus ihren vorgerenderten `.html`-Dateien. Die Seitenregel steht vor der Ordnerregel, weil `/produkte` eine Seite und zugleich der Ordner von `produkte/weingut.html` ist. Aus demselben Grund leitet `/produkte/` auf `/produkte` um, und `DirectorySlash Off` hindert Apache daran, selbst einen Schrägstrich an `/produkte` zu hängen, was sonst in einer endlosen Weiterleitung endet. Jeden anderen unbekannten Pfad beantwortet sie mit Status 404 und `404.html`. Sie setzt HSTS und lässt die gehashten Dateien in `/assets/` ein Jahr im Cache. Die Regeln sind gegen Apache 2.4 getestet; `yarn preview` liest sie nicht und liefert für unbekannte Pfade `index.html`. `/api/contact.php` ist eine Datei und wird von PHP ausgeführt. `contact-config.php` liegt über dem Zielordner und wird von rsync nicht angefasst.
 
 ### Changelog
 
 Die Version steht in `package.json`. Major = erste Stelle, Minor = zweite, Fix = dritte.
+
+**0.3.0** (2026-11-18)
+- Struktur: Bausteine, die nur eine Section nutzt, liegen jetzt im Ordner dieser Section; `src/components` enthält nur noch wiederverwendbare Bausteine (25 statt 42 Ordner).
+- `src/lib/` für Routen, Demo-Links und Euro-Format; Produkt-Inhalte in `src/content/products/`.
+- Ungenutzte Bausteine `ModeSwitch` und `priceQuote` entfernt.
+- `ContactForm` aufgeteilt (Felder, Prüfung, Rechenaufgabe, Absende-Knopf, Bestätigung); die Prüfregeln haben einen Test (`yarn test`).
+- Kommentare auf Deutsch, Konvention angepasst; README auf Deutsch.
+- An der Seite selbst ändert sich nichts.
 
 **0.2.0** (2026-11-13)
 - Teamfotos: Ausschnitt 5:4, Bildposition pro Person über `photoPosition` in `src/content/about.ts`, damit das Gesicht mittig im Rahmen sitzt.
@@ -281,7 +297,7 @@ Die Version steht in `package.json`. Major = erste Stelle, Minor = zweite, Fix =
 ### User Stories
 
 <ul>
-<li>As a tradesperson, I want to see the price before I talk to anyone, so that I know whether it fits my budget.</li>
-<li>As a business owner on my phone, I want to book a call in two taps, so that I do not have to write an email.</li>
-<li>As a visitor, I want to see examples of finished websites, so that I can judge the quality before I commit.</li>
+<li>Als Handwerker will ich den Preis sehen, bevor ich mit jemandem spreche, damit ich weiß, ob er in mein Budget passt.</li>
+<li>Als Betriebsinhaber am Handy will ich mit zwei Tipps einen Termin buchen, damit ich keine E-Mail schreiben muss.</li>
+<li>Als Besucher will ich Beispiele fertiger Websites sehen, damit ich die Qualität beurteilen kann, bevor ich mich festlege.</li>
 </ul>

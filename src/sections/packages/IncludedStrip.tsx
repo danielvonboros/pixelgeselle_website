@@ -1,6 +1,6 @@
 import { Box, Stack, Typography } from "@mui/material";
 import type { IconName } from "../../assets/icons";
-import Icon from "../icon/Icon";
+import Icon from "../../components/icon/Icon";
 import { colors } from "../../theme/tokens";
 
 interface IncludedStripProps {

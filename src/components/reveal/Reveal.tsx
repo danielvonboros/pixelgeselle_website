@@ -7,7 +7,7 @@ interface RevealProps {
   children: ReactNode;
   delay?: number;
   distance?: number;
-  // Rises out of an invisible line instead of fading, like the hero headline
+  // Steigt aus einer unsichtbaren Linie auf statt einzublenden, wie die Hero-Überschrift
   mask?: boolean;
   component?: ElementType;
   sx?: SxProps<Theme>;

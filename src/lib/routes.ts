@@ -1,7 +1,7 @@
-import { findLegalPage, legalPages, type LegalPage } from "./legal";
-import type { ProductDetail } from "./productDetail";
-import { findProductDetail, productDetails } from "./productDetails";
-import { productsPage } from "./products";
+import { findLegalPage, legalPages, type LegalPage } from "../content/legal";
+import type { ProductDetail } from "../content/products/productDetail";
+import { findProductDetail, productDetails } from "../content/products/productDetails";
+import { productsPage } from "../content/products";
 
 export const NOT_FOUND_PATH = "/404";
 
@@ -24,7 +24,7 @@ export const resolvePage = (path: string): ResolvedPage => {
   return legalPage ? { kind: "legal", page: legalPage } : { kind: "notFound" };
 };
 
-// Every page the build writes to dist/. Only indexable pages go into the sitemap.
+// Jede Seite, die der Build nach dist/ schreibt. Nur indexierbare Seiten kommen in die Sitemap.
 export const routes = [
   { path: "/", indexable: true },
   { path: productsPage.path, indexable: true },

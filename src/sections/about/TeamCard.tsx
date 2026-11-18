@@ -1,5 +1,5 @@
 import { Box, Link, Stack, Typography } from "@mui/material";
-import Icon from "../icon/Icon";
+import Icon from "../../components/icon/Icon";
 import type { TeamMember } from "../../content/about";
 import { colors, motion, radius } from "../../theme/tokens";
 

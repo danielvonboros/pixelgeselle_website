@@ -1,7 +1,7 @@
 import CardGrid from "../../components/cardGrid/CardGrid";
 import InfoCard from "../../components/infoCard/InfoCard";
 import Section from "../../components/section/Section";
-import type { ProductDetail } from "../../content/productDetail";
+import type { ProductDetail } from "../../content/products/productDetail";
 
 interface ProductPartsProps {
   parts: ProductDetail["parts"];

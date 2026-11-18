@@ -3,14 +3,14 @@ import { renderToString } from "react-dom/server";
 import Root from "./Root";
 import { notFound } from "./content/notFound";
 import { productsPage } from "./content/products";
-import { resolvePage, type ResolvedPage } from "./content/routes";
+import { resolvePage, type ResolvedPage } from "./lib/routes";
 import { pageTitle, robots, seo, structuredData } from "./content/seo";
 import { site } from "./content/site";
 import { createEmotionCache } from "./theme/emotionCache";
 
-// Build-time entry for scripts/prerender.js; never shipped to the browser.
+// Einstieg für scripts/prerender.js beim Build, kommt nie in den Browser.
 
-export { routes } from "./content/routes";
+export { routes } from "./lib/routes";
 
 export const siteUrl = site.url;
 
@@ -49,7 +49,7 @@ const headTags = (path: string) => {
   const tags = [
     `<title>${title}</title>`,
     `<meta name="description" content="${escape(description)}" />`,
-    // The 404 page answers for every unknown address, so it names no canonical URL of its own.
+    // Die 404-Seite antwortet für jede unbekannte Adresse, deshalb nennt sie keine eigene kanonische URL.
     ...(page.kind === "notFound" ? [] : [`<link rel="canonical" href="${url}" />`]),
     `<meta name="robots" content="${robots(page.kind === "legal" || page.kind === "notFound")}" />`,
     `<meta property="og:type" content="website" />`,

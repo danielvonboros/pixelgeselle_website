@@ -1,7 +1,7 @@
 import { Box, Stack, Typography } from "@mui/material";
 import type { Problem } from "../../content/problems";
 import { colors, fonts, motion } from "../../theme/tokens";
-import DefectMarker from "../defectMarker/DefectMarker";
+import DefectMarker from "./DefectMarker";
 
 interface DefectListProps {
   title: string;
@@ -12,7 +12,7 @@ interface DefectListProps {
   onRelease: () => void;
 }
 
-// Numbered list of problems, styled like a list of defects after a building inspection.
+// Nummerierte Liste der Probleme, gestaltet wie eine Mängelliste nach einer Bauabnahme.
 const DefectList = ({ title, subject, items, active, onActivate, onRelease }: DefectListProps) => {
   return (
     <Box>

@@ -3,7 +3,7 @@ import AddOnList from "../../components/addOnList/AddOnList";
 import CardGrid from "../../components/cardGrid/CardGrid";
 import PricingCard from "../../components/pricingCard/PricingCard";
 import Section from "../../components/section/Section";
-import type { ProductDetail } from "../../content/productDetail";
+import type { ProductDetail } from "../../content/products/productDetail";
 
 interface ProductPricingProps {
   pricing: ProductDetail["pricing"];

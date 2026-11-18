@@ -1,4 +1,4 @@
-import Schedule from "../../components/schedule/Schedule";
+import Schedule from "./Schedule";
 import Section from "../../components/section/Section";
 import { processIntro, schedule, steps } from "../../content/process";
 
