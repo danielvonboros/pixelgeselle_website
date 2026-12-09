@@ -4,13 +4,13 @@ import { SECTION_IDS } from "../site";
 import { weingutPricing, weingutServices } from "./weingutPricing";
 
 export const weingutPath = "/produkte/weingut";
-export const weingutDemoUrl = "https://weingut-template-production.up.railway.app";
+export const weingutDemoUrl = "https://weingut-demo.pixelgesellen.de";
 
 export const weingut: ProductDetail = {
   path: weingutPath,
-  documentTitle: "Wein&Gut: Shop und Verwaltung für Weingüter",
+  documentTitle: "Weingut-Website, Shop und Software: Wein&Gut",
   description:
-    "Wein&Gut von den Pixelgesellen: neue Website, Online-Shop und Verwaltung für Weingüter. Aus der Preisliste wird ein Shop, Einrichtung inklusive, online in weniger als vier Wochen.",
+    "Weingut-Website, Online-Shop und Verwaltungssoftware aus einer Hand: Aus deiner Preisliste wird ein Shop, Einrichtung inklusive, online in unter vier Wochen.",
   backLink: { href: "/produkte", label: "Zurück zu allen Produkten" },
   hero: {
     headingId: "wein-und-gut-titel",

@@ -2,6 +2,7 @@ import { Box, Container, Link, Stack, Typography } from "@mui/material";
 import Logo from "../logo/Logo";
 import { footer } from "../../content/footer";
 import { navItems, site } from "../../content/site";
+import { trades } from "../../content/trades/tradeList";
 import { colors, layout } from "../../theme/tokens";
 
 const Footer = () => {
@@ -13,7 +14,7 @@ const Footer = () => {
         <Box
           sx={{
             display: "grid",
-            gridTemplateColumns: { xs: "1fr", md: "minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr)" },
+            gridTemplateColumns: { xs: "1fr", md: "minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr)" },
             gap: { xs: 4, md: 6 },
           }}
         >
@@ -29,6 +30,13 @@ const Footer = () => {
             {navItems.map((item) => (
               <Link key={item.href} href={item.href} underline="hover" color="inherit" variant="body2">
                 {item.label}
+              </Link>
+            ))}
+          </Stack>
+          <Stack component="nav" aria-label="Branchen" spacing={1}>
+            {trades.map((trade) => (
+              <Link key={trade.path} href={trade.path} underline="hover" color="inherit" variant="body2">
+                {trade.label}
               </Link>
             ))}
           </Stack>

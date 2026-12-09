@@ -21,6 +21,7 @@ const documentTitle = (page: ResolvedPage) => {
   if (page.kind === "legal") return pageTitle(page.page.title);
   if (page.kind === "products") return pageTitle(productsPage.documentTitle);
   if (page.kind === "product") return pageTitle(page.product.documentTitle);
+  if (page.kind === "trade") return pageTitle(page.trade.documentTitle);
   if (page.kind === "notFound") return pageTitle(notFound.documentTitle);
   return pageTitle();
 };
@@ -29,12 +30,14 @@ const pathOf = (page: ResolvedPage) => {
   if (page.kind === "legal") return page.page.path;
   if (page.kind === "products") return productsPage.path;
   if (page.kind === "product") return page.product.path;
+  if (page.kind === "trade") return page.trade.path;
   return "/";
 };
 
 const descriptionOf = (page: ResolvedPage) => {
   if (page.kind === "products") return productsPage.description;
   if (page.kind === "product") return page.product.description;
+  if (page.kind === "trade") return page.trade.description;
   return undefined;
 };
 

@@ -28,10 +28,11 @@ src/
   assets/         Icons als SVG (registriert in icons/index.ts) und Bilder
   components/     wiederverwendbare Bausteine, ein Ordner pro Baustein
   content/        alle deutschen Texte, eine Datei pro Section
+    trades/       Branchenseiten: Typ, Texte je Gewerk und Liste
     products/     Produkt-Detailseiten: Typen, Liste der Produkte, Wein&Gut-Texte und -Preise
   hooks/          gemeinsame React-Hooks: im Sichtbereich, aktiver Abschnitt, reduzierte Bewegung, automatischer Wechsel
   lib/            kleine Hilfsfunktionen ohne Oberfläche: Routen, Demo-Links, Euro-Format
-  pages/          Home, Products, ProductDetailPage, Legal und NotFound, aus Sections zusammengesetzt
+  pages/          Home, Products, ProductDetailPage, TradePage, Legal und NotFound, aus Sections zusammengesetzt
   sections/       Abschnitte der Seiten, ein Ordner pro Section, mit ihren eigenen Bausteinen
   theme/          Design-Tokens, Keyframes und das MUI-Theme
 scripts/          Vorrendern beim Build, Screenshots der Demos
@@ -106,6 +107,10 @@ Der Kopf (`<!--app-head-->` in `index.html`) entsteht aus den Inhalten: Titel, B
 - Produkte in Arbeit nutzen `ProjectCard` mit `status` statt Link, im selben Raster wie die Beispiele auf der Startseite.
 
 Das Vorschaubild `src/assets/images/products/weingut.jpg` ist ein Screenshot der Demo bei 1440 × 900 ohne Demo-Banner. Bei Änderungen an der Demo neu aufnehmen.
+
+### Branchenseiten
+
+`/website-maler`, `/website-elektriker`, `/website-dachdecker` und `/website-schreiner` sprechen je ein Gewerk an, damit die Seite bei der Suche nach „Website für Maler“ und Ähnlichem gefunden wird. `pages/TradePage.tsx` baut sie aus einem `Trade` (`src/content/trades/trade.ts`) mit `BackLinkBar`, `ProductBand`, `ProductParts`, den Preisen der Startseite (`Packages`) und `ProductContact`. Ein weiteres Gewerk braucht nur ein Objekt in `src/content/trades/trades.ts` und einen Eintrag in `tradeList.ts`; Route, Sitemap und Footer-Link entstehen daraus. Jede Seite braucht einen eigenen Titel und eine eigene Beschreibung, sonst gelten sie für Google als doppelt.
 
 ### Produkt-Detailseiten
 
@@ -277,6 +282,10 @@ Nötige Repository-Secrets:
 ### Changelog
 
 Die Version steht in `package.json`. Major = erste Stelle, Minor = zweite, Fix = dritte.
+
+**0.4.0** (2026-12-03)
+- Mehr Sichtbarkeit bei Google: vier Branchenseiten (`/website-maler`, `/website-elektriker`, `/website-dachdecker`, `/website-schreiner`), mit eigenem Titel, eigener Beschreibung und Eintrag in der Sitemap; Links im Footer.
+- Titel und Beschreibungen geschärft: Startseite nennt auch Weingüter, `/produkte` hieß nur „Weitere Produkte“, `/produkte/weingut` nennt jetzt Website, Shop und Software.
 
 **0.3.0** (2026-11-18)
 - Struktur: Bausteine, die nur eine Section nutzt, liegen jetzt im Ordner dieser Section; `src/components` enthält nur noch wiederverwendbare Bausteine (25 statt 42 Ordner).

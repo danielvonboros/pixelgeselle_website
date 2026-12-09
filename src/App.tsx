@@ -7,6 +7,7 @@ import Legal from "./pages/Legal";
 import NotFound from "./pages/NotFound";
 import ProductDetailPage from "./pages/ProductDetailPage";
 import Products from "./pages/Products";
+import TradePage from "./pages/TradePage";
 
 interface AppProps {
   path: string;
@@ -16,6 +17,7 @@ const renderPage = (page: ResolvedPage) => {
   if (page.kind === "home") return <Home />;
   if (page.kind === "products") return <Products />;
   if (page.kind === "product") return <ProductDetailPage product={page.product} />;
+  if (page.kind === "trade") return <TradePage trade={page.trade} />;
   if (page.kind === "legal") return <Legal page={page.page} />;
   return <NotFound />;
 };
