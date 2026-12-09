@@ -9,10 +9,10 @@ type SectionBackground = "paper" | "card" | "ink" | "brand";
 interface SectionProps {
   id?: string;
   eyebrow?: string;
-  // Section number shown in front of the eyebrow, for example "02"
+  // Abschnittsnummer vor dem Label, zum Beispiel "02"
   index?: string;
   title?: string;
-  // h1 when the section is the whole page, as on the legal pages
+  // h1, wenn der Abschnitt die ganze Seite ist, wie bei den Rechtstexten
   titleAs?: "h1" | "h2";
   lead?: string;
   background?: SectionBackground;

@@ -1,7 +1,7 @@
 import { GRID } from "./layouts";
 
-// Draws a real screenshot on top of the pixel canvas, one grid cell at a time.
-// show() lets the tiles grow in along a diagonal, hide() lets them shrink away again.
+// Zeichnet einen echten Screenshot über das Pixel-Canvas, Rasterzelle für Rasterzelle.
+// show() lässt die Kacheln entlang einer Diagonale wachsen, hide() lässt sie wieder schrumpfen.
 
 interface Tile {
   x: number;
@@ -39,7 +39,7 @@ export const createPhotoLayer = (canvas: HTMLCanvasElement, options: PhotoLayerO
   let ratio = 1;
   let frame = 0;
 
-  // Crops the screenshot to the 3:2 stage, keeping the top of the page (navigation and hero).
+  // Schneidet den Screenshot auf 3:2 zu und behält den oberen Teil (Navigation und Hero).
   const source = (picture: HTMLImageElement) => {
     const scale = Math.max(width / picture.naturalWidth, height / picture.naturalHeight);
     const sourceWidth = width / scale;

@@ -1,5 +1,5 @@
 import { Box, Link, Stack, Typography } from "@mui/material";
-import type { ProductDownload } from "../../content/productDetail";
+import type { ProductDownload } from "../../content/products/productDetail";
 import Icon from "../icon/Icon";
 import { colors, motion } from "../../theme/tokens";
 

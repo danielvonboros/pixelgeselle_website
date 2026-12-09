@@ -1,5 +1,5 @@
 import type { PixelSiteEntry } from "../components/pixelSite/PixelSite";
-import { demoAddress, demoImage } from "./demos";
+import { demoAddress, demoImage } from "../lib/demoLinks";
 import { pricing } from "./packages";
 
 export const hero = {

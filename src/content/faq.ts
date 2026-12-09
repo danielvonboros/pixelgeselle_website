@@ -1,4 +1,5 @@
-import { formatEuro, packageOffers } from "./packages";
+import { formatEuro } from "../lib/formatEuro";
+import { packageOffers } from "./packages";
 import { SECTION_IDS } from "./site";
 
 const sizePrices = packageOffers.map((offer) => `${offer.name} ${formatEuro(offer.price)}`);
@@ -6,7 +7,7 @@ const careFrom = formatEuro(Math.min(...packageOffers.map((offer) => offer.careP
 
 export const faqIntro = {
   id: SECTION_IDS.faq,
-  // Section number in the eyebrow, counted in page order on the home page.
+  // Abschnittsnummer im Label, gezählt in der Reihenfolge der Startseite.
   index: "06",
   eyebrow: "Häufige Fragen",
   title: "Was du vorher wissen willst.",

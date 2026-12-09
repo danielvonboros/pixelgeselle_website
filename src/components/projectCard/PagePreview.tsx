@@ -4,7 +4,7 @@ import { scrollPage } from "../../theme/keyframes";
 import { motion } from "../../theme/tokens";
 
 interface PagePreviewProps {
-  // Screenshot of the whole page, top to bottom
+  // Screenshot der ganzen Seite, von oben bis unten
   image: string;
   alt: string;
 }
@@ -12,9 +12,9 @@ interface PagePreviewProps {
 const SCROLL_MS = 7000;
 const RETURN_MS = 900;
 
-// Lies over the card image. With a mouse it fades in on hover and scrolls down the whole page.
-// On touch screens it scrolls up and down on its own while the card is in view.
-// The image only loads once the card comes close to the viewport.
+// Liegt über dem Kartenbild. Mit Maus blendet es beim Hovern ein und scrollt die ganze Seite herunter.
+// Auf Touchscreens scrollt es von selbst auf und ab, solange die Karte im Bild ist.
+// Das Bild lädt erst, wenn die Karte in die Nähe des Sichtbereichs kommt.
 const PagePreview = ({ image, alt }: PagePreviewProps) => {
   const [ref, near] = useInView<HTMLDivElement>({ rootMargin: "200px 0px" });
 

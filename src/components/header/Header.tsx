@@ -13,7 +13,7 @@ interface NavLinksProps {
   row?: boolean;
 }
 
-// row: the second header line on phones, with full-height touch targets
+// row: zweite Kopfzeile auf dem Handy, mit Touch-Flächen über die volle Höhe
 const NavLinks = ({ active, path, row = false }: NavLinksProps) =>
   navItems.map((item) => {
     const isPage = !item.href.includes("#");

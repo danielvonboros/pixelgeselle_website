@@ -1,15 +1,16 @@
 import { team } from "./about";
 import { provider } from "./legal";
-import { formatEuro, packageOffers, pricing, startingPrice } from "./packages";
+import { formatEuro } from "../lib/formatEuro";
+import { packageOffers, pricing, startingPrice } from "./packages";
 import { SECTION_IDS, site } from "./site";
 
 const prices = packageOffers.map((offer) => offer.price);
 const startingFrom = formatEuro(startingPrice);
 
 export const seo = {
-  title: `Website für Handwerker erstellen lassen | ${site.name}`,
-  // Google cuts descriptions at about 155 characters.
-  description: `Wir erstellen deine Handwerker-Website zum Festpreis ab ${startingFrom} netto: Texte, Webdesign und Technik aus einer Hand, in ${pricing.deliveryDays} Tagen online.`,
+  title: `Website für Handwerker zum Festpreis | ${site.name}`,
+  // Google kürzt Beschreibungen bei etwa 155 Zeichen.
+  description: `Handwerker-Website zum Festpreis ab ${startingFrom} netto, in ${pricing.deliveryDays} Tagen online. Dazu Website, Shop und Verwaltung für Weingüter.`,
   shareDescription: `Ein Interview von 30 Minuten, den Rest übernehmen wir: Texte, Gestaltung und Umsetzung. Festpreis ab ${startingFrom} netto.`,
   image: { url: `${site.url}/og.png`, width: 1200, height: 630 },
 };

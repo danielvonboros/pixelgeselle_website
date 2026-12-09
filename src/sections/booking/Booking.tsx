@@ -1,5 +1,5 @@
 import { Box, Button, Link, Paper, Stack, Typography } from "@mui/material";
-import ContactForm from "../../components/contactForm/ContactForm";
+import ContactForm from "./ContactForm";
 import Icon from "../../components/icon/Icon";
 import Magnetic from "../../components/magnetic/Magnetic";
 import Reveal from "../../components/reveal/Reveal";

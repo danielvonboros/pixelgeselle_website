@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
-// Steps through 0..count-1 every `interval` ms while `running` is true.
-// Used to highlight one item after another until the visitor takes over with the mouse.
+// Zählt alle `interval` ms von 0 bis count-1, solange `running` true ist.
+// Hebt einen Punkt nach dem anderen hervor, bis der Besucher mit der Maus übernimmt.
 export const useAutoCycle = (count: number, interval: number, running: boolean) => {
   const [index, setIndex] = useState(0);
 

@@ -2,7 +2,7 @@ import { SECTION_IDS, site } from "./site";
 
 export const bookingIntro = {
   id: SECTION_IDS.booking,
-  // Section number in the eyebrow, counted in page order on the home page.
+  // Abschnittsnummer im Label, gezählt in der Reihenfolge der Startseite.
   index: "07",
   eyebrow: "Kostenloses Erstgespräch",
   title: "15 Minuten, die sich lohnen.",

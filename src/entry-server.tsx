@@ -3,14 +3,14 @@ import { renderToString } from "react-dom/server";
 import Root from "./Root";
 import { notFound } from "./content/notFound";
 import { productsPage } from "./content/products";
-import { resolvePage, type ResolvedPage } from "./content/routes";
+import { resolvePage, type ResolvedPage } from "./lib/routes";
 import { pageTitle, robots, seo, structuredData } from "./content/seo";
 import { site } from "./content/site";
 import { createEmotionCache } from "./theme/emotionCache";
 
-// Build-time entry for scripts/prerender.js; never shipped to the browser.
+// Einstieg für scripts/prerender.js beim Build, kommt nie in den Browser.
 
-export { routes } from "./content/routes";
+export { routes } from "./lib/routes";
 
 export const siteUrl = site.url;
 
@@ -21,6 +21,7 @@ const documentTitle = (page: ResolvedPage) => {
   if (page.kind === "legal") return pageTitle(page.page.title);
   if (page.kind === "products") return pageTitle(productsPage.documentTitle);
   if (page.kind === "product") return pageTitle(page.product.documentTitle);
+  if (page.kind === "trade") return pageTitle(page.trade.documentTitle);
   if (page.kind === "notFound") return pageTitle(notFound.documentTitle);
   return pageTitle();
 };
@@ -29,12 +30,14 @@ const pathOf = (page: ResolvedPage) => {
   if (page.kind === "legal") return page.page.path;
   if (page.kind === "products") return productsPage.path;
   if (page.kind === "product") return page.product.path;
+  if (page.kind === "trade") return page.trade.path;
   return "/";
 };
 
 const descriptionOf = (page: ResolvedPage) => {
   if (page.kind === "products") return productsPage.description;
   if (page.kind === "product") return page.product.description;
+  if (page.kind === "trade") return page.trade.description;
   return undefined;
 };
 
@@ -49,7 +52,7 @@ const headTags = (path: string) => {
   const tags = [
     `<title>${title}</title>`,
     `<meta name="description" content="${escape(description)}" />`,
-    // The 404 page answers for every unknown address, so it names no canonical URL of its own.
+    // Die 404-Seite antwortet für jede unbekannte Adresse, deshalb nennt sie keine eigene kanonische URL.
     ...(page.kind === "notFound" ? [] : [`<link rel="canonical" href="${url}" />`]),
     `<meta name="robots" content="${robots(page.kind === "legal" || page.kind === "notFound")}" />`,
     `<meta property="og:type" content="website" />`,

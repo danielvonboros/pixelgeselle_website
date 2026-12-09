@@ -1,6 +1,6 @@
-// Takes full-page screenshots of the demo sites for the example cards on the home page.
-// Run on macOS with Google Chrome installed:  node scripts/capturePages.js raumton phase firstlinie ahrens
-// Writes src/assets/images/examples/<slug>-page.jpg, 800 pixels wide.
+// Macht ganzseitige Screenshots der Demo-Seiten für die Beispielkarten auf der Startseite.
+// Auf macOS mit installiertem Google Chrome:  node scripts/capturePages.js raumton phase firstlinie ahrens
+// Schreibt src/assets/images/examples/<slug>-page.jpg, 800 Pixel breit.
 import { execFileSync, spawn } from "node:child_process";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -39,7 +39,7 @@ const send = (method, params = {}) =>
   });
 const run = async (expression) => (await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true })).result.value;
 
-// Scrolls once through the page so every reveal animation has played, then pins fixed bars to the top.
+// Scrollt einmal durch die Seite, damit alle Einblendungen gelaufen sind, und setzt feste Leisten oben fest.
 const prepare = `(async () => {
   for (let y = 0; y < document.documentElement.scrollHeight; y += 400) {
     scrollTo(0, y);

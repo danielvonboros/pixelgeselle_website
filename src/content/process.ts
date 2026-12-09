@@ -4,7 +4,7 @@ import { SECTION_IDS } from "./site";
 
 export const processIntro = {
   id: SECTION_IDS.process,
-  // Section number in the eyebrow, counted in page order on the home page.
+  // Abschnittsnummer im Label, gezählt in der Reihenfolge der Startseite.
   index: "02",
   eyebrow: "So läuft dein Projekt",
   title: "Vier Schritte, und deine neue Website ist online.",

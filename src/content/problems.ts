@@ -1,14 +1,14 @@
 import { site } from "./site";
 
 export const problemsIntro = {
-  // Section number in the eyebrow, counted in page order on the home page.
+  // Abschnittsnummer im Label, gezählt in der Reihenfolge der Startseite.
   index: "01",
   eyebrow: "Kennst du das?",
   title: "Die Website ist das Letzte, wofür du Zeit hast.",
   lead: `Du bist gut in deinem Handwerk. Eine Website zu planen, zu texten und zu bauen gehört nicht dazu. Genau dafür gibt es die ${site.name}.`,
 };
 
-// Where on the old example website a problem is marked.
+// Wo auf der alten Beispiel-Website ein Problem markiert ist.
 export type ProblemSpot = "layout" | "title" | "placeholder" | "credit";
 
 export interface Problem {
@@ -17,7 +17,7 @@ export interface Problem {
   text: string;
 }
 
-// Ordered from top to bottom of the old website, so the numbers read downwards.
+// Von oben nach unten auf der alten Website sortiert, damit die Nummern nach unten laufen.
 export const problems: Problem[] = [
   {
     spot: "title",
@@ -46,7 +46,7 @@ export const defectList = {
   subject: "Website, Stand 2014",
 };
 
-// Texts of the made-up outdated website. The company is invented.
+// Texte der erfundenen alten Website. Die Firma gibt es nicht.
 export const oldSite = {
   address: "www.mueller-haustechnik.de",
   banner: "Willkommen auf unserer Homepage!",

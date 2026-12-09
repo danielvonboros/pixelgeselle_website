@@ -3,7 +3,7 @@ import CardGrid from "../../components/cardGrid/CardGrid";
 import Logo from "../../components/logo/Logo";
 import Reveal from "../../components/reveal/Reveal";
 import Section from "../../components/section/Section";
-import TeamCard from "../../components/teamCard/TeamCard";
+import TeamCard from "./TeamCard";
 import { aboutIntro, company, team } from "../../content/about";
 import { colors, fonts } from "../../theme/tokens";
 

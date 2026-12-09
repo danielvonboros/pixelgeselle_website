@@ -1,5 +1,5 @@
 import { Box, Container } from "@mui/material";
-import FactList from "../../components/factList/FactList";
+import FactList from "./FactList";
 import { facts, factsLabel } from "../../content/facts";
 import { colors, layout } from "../../theme/tokens";
 

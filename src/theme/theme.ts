@@ -74,7 +74,7 @@ export const createAppTheme = (accent: Accent = accents.yellow) =>
             scrollBehavior: "smooth",
           },
           "::selection": { backgroundColor: colors.yellow, color: colors.ink },
-          // Anchor jumps land below the sticky header; on phones it has a second line with the navigation.
+          // Sprungmarken landen unter dem festen Header, der auf dem Handy eine zweite Zeile mit der Navigation hat.
           "section[id]": {
             scrollMarginTop: layout.headerHeight.xs + layout.mobileNavHeight + 1,
             "@media (min-width: 900px)": { scrollMarginTop: layout.headerHeight.md },

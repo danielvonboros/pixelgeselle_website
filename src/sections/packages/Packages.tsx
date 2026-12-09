@@ -1,9 +1,9 @@
 import { Box, Stack, Typography } from "@mui/material";
 import AddOnList from "../../components/addOnList/AddOnList";
-import IncludedStrip from "../../components/includedStrip/IncludedStrip";
-import LaunchOffer from "../../components/launchOffer/LaunchOffer";
-import SizeRow from "../../components/sizeRow/SizeRow";
-import { sizeColumns } from "../../components/sizeRow/sizeColumns";
+import IncludedStrip from "./IncludedStrip";
+import LaunchOffer from "./LaunchOffer";
+import SizeRow from "./SizeRow";
+import { sizeColumns } from "./sizeColumns";
 import Section from "../../components/section/Section";
 import {
   addOns,

@@ -1,14 +1,14 @@
 import weingutPreview from "../assets/images/products/weingut.jpg";
 import type { ProjectCardProps } from "../components/projectCard/ProjectCard";
-import type { ProductBandContent } from "./productDetail";
-import { weingutDemoUrl, weingutPath } from "./weingut";
+import type { ProductBandContent } from "./products/productDetail";
+import { weingutDemoUrl, weingutPath } from "./products/weingut";
 import { colors } from "../theme/tokens";
 
 export const productsPage = {
   path: "/produkte",
-  documentTitle: "Weitere Produkte",
+  documentTitle: "Software und Shop für Weingüter",
   description:
-    "Digitale Werkzeuge der Pixelgesellen für kleine Betriebe: Website, Online-Shop und Verwaltung für Weingüter, dazu CRM, Projektmanagement und Werkzeuge für die Kundengewinnung, die gerade entstehen.",
+    "Weingut-Software, Online-Shop und Website von den Pixelgesellen, dazu CRM, Projektmanagement und Werkzeuge für die Kundengewinnung, die gerade entstehen.",
   backLink: { href: "/", label: "Hier geht es zu den Handwerker-Websites" },
   eyebrow: "Weitere Produkte",
   title: "Mehr als Websites für Handwerker.",

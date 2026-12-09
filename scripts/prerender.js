@@ -1,7 +1,7 @@
-// Renders every route of the built site to static HTML so content and
-// styles arrive with the first response instead of after the JavaScript,
-// and writes the sitemap from the same route list.
-// Runs after `vite build` (client) and `vite build --ssr` (dist-ssr).
+// Rendert jede Route der gebauten Seite als statisches HTML, damit Inhalt und
+// Styles mit der ersten Antwort kommen statt erst nach dem JavaScript,
+// und schreibt die Sitemap aus derselben Routenliste.
+// Läuft nach `vite build` (Client) und `vite build --ssr` (dist-ssr).
 import { execSync } from "node:child_process";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 
@@ -26,7 +26,7 @@ for (const { path } of routes) {
   console.log(`prerendered ${path} -> dist/${file}`);
 }
 
-// lastmod is the date of the deployed commit, so it only moves when the site changes.
+// lastmod ist das Datum des deployten Commits, so ändert es sich nur, wenn sich die Seite ändert.
 const lastModified = (() => {
   try {
     return execSync("git log -1 --format=%cs", { encoding: "utf8" }).trim();

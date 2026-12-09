@@ -1,6 +1,6 @@
 import DownloadList from "../../components/downloadList/DownloadList";
 import Section from "../../components/section/Section";
-import type { ProductDetail } from "../../content/productDetail";
+import type { ProductDetail } from "../../content/products/productDetail";
 
 interface ProductDownloadsProps {
   downloads: ProductDetail["downloads"];

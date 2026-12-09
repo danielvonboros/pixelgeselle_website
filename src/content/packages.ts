@@ -1,5 +1,6 @@
+import { formatEuro } from "../lib/formatEuro";
 import type { IconName } from "../assets/icons";
-import { demoUrl } from "./demos";
+import { demoUrl } from "../lib/demoLinks";
 import { SECTION_IDS } from "./site";
 
 export type PackageId = "s" | "m" | "l";
@@ -126,8 +127,6 @@ export const featureOffers: FeatureOffer[] = [
   },
 ];
 
-export const formatEuro = (amount: number) =>
-  `${new Intl.NumberFormat("de-DE", { maximumFractionDigits: 0 }).format(amount)} €`;
 
 export const startingPrice = Math.min(...packageOffers.map((offer) => offer.price));
 
@@ -136,7 +135,7 @@ const recommended = packageOffers.find((offer) => offer.highlighted) ?? smallest
 
 export const packagesIntro = {
   id: SECTION_IDS.packages,
-  // Section number in the eyebrow, counted in page order on the home page.
+  // Abschnittsnummer im Label, gezählt in der Reihenfolge der Startseite.
   index: "03",
   eyebrow: "Preise",
   title: "Was kostet eine Website für Handwerker?",
